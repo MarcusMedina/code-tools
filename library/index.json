@@ -44,6 +44,23 @@
     "generator": true
   },
   {
+    "id": "queue",
+    "category": "structures",
+    "title": {
+      "en": "Queue",
+      "sv": "Kö"
+    },
+    "problem": {
+      "en": "Removing the first element of an array moves all the others.",
+      "sv": "Att ta bort första elementet i en array flyttar alla andra."
+    },
+    "avoid": {
+      "en": "In real code: Queue<T> and ArrayDeque already exist. Write it to learn it.",
+      "sv": "I riktig kod: Queue<T> och ArrayDeque finns redan. Skriv den för att lära dig."
+    },
+    "generator": true
+  },
+  {
     "id": "repository",
     "category": "structures",
     "title": {
@@ -102,6 +119,23 @@
     }
   },
   {
+    "id": "stack",
+    "category": "structures",
+    "title": {
+      "en": "Stack",
+      "sv": "Stack"
+    },
+    "problem": {
+      "en": "You need the most recent thing first, as with undo or matching brackets.",
+      "sv": "Du behöver det senaste först, som vid ångra eller matchande parenteser."
+    },
+    "avoid": {
+      "en": "In real code: Stack<T> and ArrayDeque already exist. Write it to learn it.",
+      "sv": "I riktig kod: Stack<T> och ArrayDeque finns redan. Skriv den för att lära dig."
+    },
+    "generator": true
+  },
+  {
     "id": "value-object",
     "category": "structures",
     "title": {
@@ -142,6 +176,23 @@
     "avoid": {
       "en": "When exactly one known object should handle the request. Call it directly.",
       "sv": "När exakt ett känt objekt ska hantera anropet. Anropa det direkt."
+    },
+    "generator": true
+  },
+  {
+    "id": "command",
+    "category": "patterns",
+    "title": {
+      "en": "Command",
+      "sv": "Command"
+    },
+    "problem": {
+      "en": "The button code does the work itself, so there is no way to undo, queue or log it.",
+      "sv": "Knappens kod gör jobbet själv, så det går inte att ångra, köa eller logga."
+    },
+    "avoid": {
+      "en": "When you only need to call a method, without undo or queueing.",
+      "sv": "När du bara behöver anropa en metod, utan ångra eller kö."
     },
     "generator": true
   },
@@ -217,6 +268,40 @@
         "Stock.java"
       ]
     }
+  },
+  {
+    "id": "pipeline",
+    "category": "patterns",
+    "title": {
+      "en": "Pipeline builder",
+      "sv": "Pipeline-builder"
+    },
+    "problem": {
+      "en": "One long method validates, transforms and saves, and no step can be tested or reordered alone.",
+      "sv": "En lång metod validerar, omvandlar och sparar, och inget steg kan testas eller flyttas för sig."
+    },
+    "avoid": {
+      "en": "With two or three steps that never change. Call them in order.",
+      "sv": "Med två eller tre steg som aldrig ändras. Anropa dem i tur och ordning."
+    },
+    "generator": true
+  },
+  {
+    "id": "state",
+    "category": "patterns",
+    "title": {
+      "en": "State",
+      "sv": "State"
+    },
+    "problem": {
+      "en": "Every method starts by checking a status flag, and a new status means hunting through all of them.",
+      "sv": "Varje metod börjar med att kolla en statusflagga, och en ny status betyder att alla måste letas igenom."
+    },
+    "avoid": {
+      "en": "With two states and one rule. A bool is enough.",
+      "sv": "Med två tillstånd och en regel. En bool räcker."
+    },
+    "generator": true
   },
   {
     "id": "strategy",

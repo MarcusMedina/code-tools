@@ -1,0 +1,17 @@
+{
+  "id": "pipeline",
+  "category": "patterns",
+  "title": {
+    "en": "Pipeline builder",
+    "sv": "Pipeline-builder"
+  },
+  "problem": {
+    "en": "One long method validates, transforms and saves, and no step can be tested or reordered alone.",
+    "sv": "En lång metod validerar, omvandlar och sparar, och inget steg kan testas eller flyttas för sig."
+  },
+  "avoid": {
+    "en": "With two or three steps that never change. Call them in order.",
+    "sv": "Med två eller tre steg som aldrig ändras. Anropa dem i tur och ordning."
+  },
+  "generator": true
+}

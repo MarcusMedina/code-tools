@@ -1,0 +1,17 @@
+{
+  "id": "state",
+  "category": "patterns",
+  "title": {
+    "en": "State",
+    "sv": "State"
+  },
+  "problem": {
+    "en": "Every method starts by checking a status flag, and a new status means hunting through all of them.",
+    "sv": "Varje metod börjar med att kolla en statusflagga, och en ny status betyder att alla måste letas igenom."
+  },
+  "avoid": {
+    "en": "With two states and one rule. A bool is enough.",
+    "sv": "Med två tillstånd och en regel. En bool räcker."
+  },
+  "generator": true
+}

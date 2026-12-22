@@ -1,0 +1,17 @@
+{
+  "id": "stack",
+  "category": "structures",
+  "title": {
+    "en": "Stack",
+    "sv": "Stack"
+  },
+  "problem": {
+    "en": "You need the most recent thing first, as with undo or matching brackets.",
+    "sv": "Du behöver det senaste först, som vid ångra eller matchande parenteser."
+  },
+  "avoid": {
+    "en": "In real code: Stack<T> and ArrayDeque already exist. Write it to learn it.",
+    "sv": "I riktig kod: Stack<T> och ArrayDeque finns redan. Skriv den för att lära dig."
+  },
+  "generator": true
+}

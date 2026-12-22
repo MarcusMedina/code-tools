@@ -1,0 +1,17 @@
+{
+  "id": "queue",
+  "category": "structures",
+  "title": {
+    "en": "Queue",
+    "sv": "Kö"
+  },
+  "problem": {
+    "en": "Removing the first element of an array moves all the others.",
+    "sv": "Att ta bort första elementet i en array flyttar alla andra."
+  },
+  "avoid": {
+    "en": "In real code: Queue<T> and ArrayDeque already exist. Write it to learn it.",
+    "sv": "I riktig kod: Queue<T> och ArrayDeque finns redan. Skriv den för att lära dig."
+  },
+  "generator": true
+}

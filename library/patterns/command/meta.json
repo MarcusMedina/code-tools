@@ -1,0 +1,17 @@
+{
+  "id": "command",
+  "category": "patterns",
+  "title": {
+    "en": "Command",
+    "sv": "Command"
+  },
+  "problem": {
+    "en": "The button code does the work itself, so there is no way to undo, queue or log it.",
+    "sv": "Knappens kod gör jobbet själv, så det går inte att ångra, köa eller logga."
+  },
+  "avoid": {
+    "en": "When you only need to call a method, without undo or queueing.",
+    "sv": "När du bara behöver anropa en metod, utan ångra eller kö."
+  },
+  "generator": true
+}

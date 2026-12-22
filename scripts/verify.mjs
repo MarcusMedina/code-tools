@@ -61,6 +61,11 @@ const VARIANTS = {
   factory: [{ key: 'string' }, { name: 'IShape', options: 'Circle', methods: 'void Draw()\nint Sides(int lock)' }],
   strategy: [{ key: 'enum' }, { key: 'string', name: 'Discount', methods: 'void Apply(DateTime day)' }],
   'chain-of-responsibility': [{ options: 'Only' }, { methods: 'void Handle(string new, int next)' }],
+  state: [{ name: 'Door', options: 'Closed', methods: 'string Open(int lock)\nvoid Close()' }],
+  command: [{ name: 'Task', options: 'Save' }],
+  pipeline: [{ input: 'int' }, { name: 'Invoice', input: 'decimal', options: 'Tax' }],
+  stack: [{ element: 'int' }, { element: 'string', name: 'Stack' }],
+  queue: [{ element: 'int' }, { element: 'string', name: 'Queue' }],
   'linked-list': [{ doubly: true }, { element: 'int' }, { element: 'string', doubly: true }]
 };
 for (const id of Object.keys(builders)) {
