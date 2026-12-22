@@ -5,6 +5,7 @@ C# and Java code templates and a class generator: https://marcusmedina.github.io
 - `library/<category>/<id>/` – real source files plus `meta.json` (problem, when not to use it, renameable names)
 - `objects/` – class generator with ready-made objects (properties, constructor, comparison, builder, MongoDB id)
 - `patterns/`, `structures/`, `algorithms/` – one page per category, sharing `shared/library.js`
+- `shared/builders.js` – factory, strategy, chain of responsibility and linked list generated from your own names
 - `tests/` – behaviour tests for every template, without test frameworks
 
 ## Add a template

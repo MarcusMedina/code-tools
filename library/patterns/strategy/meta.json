@@ -13,17 +13,5 @@
     "en": "With only two stable variants. An if statement is easier to read.",
     "sv": "Med bara två stabila varianter. En if-sats är lättare att läsa."
   },
-  "rename": [
-    "Shipping"
-  ],
-  "files": {
-    "csharp": [
-      "IShippingStrategy.cs",
-      "Shipping.cs"
-    ],
-    "java": [
-      "ShippingStrategy.java",
-      "ShippingCalculator.java"
-    ]
-  }
+  "generator": true
 }

@@ -1,2 +1,5 @@
-Check(new ShippingCalculator(new StandardShipping()).Total(100, 2) == 159);
-Check(new ShippingCalculator(new ExpressShipping()).Total(100, 2) == 219);
+var context = new ShippingContext(new FlatShipping());
+Check(context.Price(3m) == 49m);
+Throws<NotImplementedException>(() => new ShippingContext(new BringShippingStrategy()).Price(1m));
+
+class FlatShipping : IShippingStrategy { public decimal Price(decimal weight) => 49m; }

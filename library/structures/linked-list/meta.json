@@ -1,0 +1,17 @@
+{
+  "id": "linked-list",
+  "category": "structures",
+  "title": {
+    "en": "Linked list",
+    "sv": "Länkad lista"
+  },
+  "problem": {
+    "en": "Inserting at the front of an array moves every other element.",
+    "sv": "Att lägga in först i en array flyttar alla andra element."
+  },
+  "avoid": {
+    "en": "Almost always in real code: List<T> or ArrayList is faster to iterate. Write it to learn it.",
+    "sv": "Nästan alltid i riktig kod: List<T> eller ArrayList går snabbare att iterera. Skriv den för att lära dig."
+  },
+  "generator": true
+}

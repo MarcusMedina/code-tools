@@ -13,17 +13,5 @@
     "en": "When a constructor call is clear enough, or your DI container already does the job.",
     "sv": "När ett konstruktoranrop är tydligt nog, eller DI-containern redan gör jobbet."
   },
-  "rename": [
-    "Notifier"
-  ],
-  "files": {
-    "csharp": [
-      "INotifier.cs",
-      "NotifierFactory.cs"
-    ],
-    "java": [
-      "Notifier.java",
-      "NotifierFactory.java"
-    ]
-  }
+  "generator": true
 }

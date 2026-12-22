@@ -1,7 +1,7 @@
 const IDENTIFIER = /^[A-Za-z_]\w*$/;
 const TYPE = /^[A-Za-z_][\w.]*(\s*<[\w.<>,?\[\]\s]+>)?(\?|\[\])*$/;
 
-const RESERVED = {
+export const RESERVED = {
   csharp: 'abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using virtual void volatile while'.split(' '),
   java: 'abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new null package private protected public return short static strictfp super switch synchronized this throw throws transient true false try void volatile while'.split(' ')
 };
@@ -13,7 +13,7 @@ export class InputError extends Error {
   constructor(code, detail = '') { super(code); this.detail = detail; }
 }
 
-function identifier(name, lang, reservedOk = false) {
+export function identifier(name, lang, reservedOk = false) {
   if (!IDENTIFIER.test(name) || (!reservedOk && RESERVED[lang].includes(name))) throw new InputError('name', name);
   return name;
 }
@@ -55,7 +55,7 @@ function splitList(text) {
   return items.map(s => s.trim()).filter(Boolean);
 }
 
-function method(line, lang) {
+export function method(line, lang) {
   const match = /^(.+?)\s+([A-Za-z_]\w*)\s*\((.*)\)$/.exec(line);
   if (!match) throw new InputError('line', line);
   return {
@@ -209,7 +209,7 @@ function csharp(options) {
 }
 
 const BOXED = { int: 'Integer', long: 'Long', double: 'Double', float: 'Float', boolean: 'Boolean', char: 'Character', short: 'Short', byte: 'Byte' };
-const IMPORTS = {
+export const IMPORTS = {
   List: 'java.util.List', Map: 'java.util.Map', Set: 'java.util.Set', Optional: 'java.util.Optional', UUID: 'java.util.UUID',
   ObjectId: 'org.bson.types.ObjectId', BsonId: 'org.bson.codecs.pojo.annotations.BsonId',
   LocalDate: 'java.time.LocalDate', LocalDateTime: 'java.time.LocalDateTime', Instant: 'java.time.Instant', BigDecimal: 'java.math.BigDecimal'

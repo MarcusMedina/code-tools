@@ -1,0 +1,24 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { builders, defaults } from '../shared/builders.js';
+
+const run = (id, language, change = {}) => builders[id].generate(language, { ...defaults(id), ...change });
+const names = files => files.map(f => f.file);
+
+test('factory writes the interface, one class per alternative and the switch', () => {
+  assert.deepEqual(names(run('factory', 'csharp')), ['INotifier.cs', 'EmailNotifier.cs', 'SmsNotifier.cs', 'PushNotifier.cs', 'NotifierKind.cs', 'NotifierFactory.cs']);
+  assert.match(run('factory', 'java', { key: 'string' }).at(-1).code, /case "sms" -> new SmsNotifier\(\);/);
+});
+
+test('strategy only writes a switch when asked', () => {
+  assert.ok(!names(run('strategy', 'csharp')).includes('ShippingStrategySelector.cs'));
+  assert.ok(names(run('strategy', 'csharp', { key: 'enum' })).includes('ShippingStrategySelector.cs'));
+});
+
+test('bad input is reported', () => {
+  assert.throws(() => run('factory', 'csharp', { options: 'A, a' }), { message: 'duplicate' });
+  assert.throws(() => run('factory', 'csharp', { options: '  ' }), { message: 'empty' });
+  assert.throws(() => run('factory', 'java', { name: 'x"; //' }), { message: 'name' });
+  assert.throws(() => run('chain-of-responsibility', 'csharp', { methods: 'void A()\nvoid B()' }), { message: 'one' });
+  assert.throws(() => run('linked-list', 'csharp', { element: 'int[]{' }), { message: 'type' });
+});

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { rename } from '../library/rename.js';
 import { generate } from '../objects/logic.js';
 import { templates } from '../objects/templates.js';
+import { builders, defaults } from '../shared/builders.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const work = mkdtempSync(join(tmpdir(), 'verify-'));
@@ -32,6 +33,7 @@ static void Throws<T>(Action action) where T : Exception { try { action(); } cat
 const NEW_NAMES = ['Invoice', 'Parcel'];
 
 for (const entry of JSON.parse(readFileSync(join(root, 'library/index.json'), 'utf8'))) {
+  if (entry.generator) continue;
   const variants = entry.rename.length ? [false, true] : [false];
   for (const renamed of variants) {
     const apply = text => renamed ? entry.rename.reduce((out, from, i) => rename(out, from, NEW_NAMES[i]), text) : text;
@@ -52,6 +54,34 @@ for (const entry of JSON.parse(readFileSync(join(root, 'library/index.json'), 'u
     run('java', ['-cp', [join(java, 'out'), BSON].filter(Boolean).join(':'), 'Test'], java);
     console.log('ok', label);
   }
+}
+
+// Pattern generators: behaviour with the default values, then variants that only have to compile.
+const VARIANTS = {
+  factory: [{ key: 'string' }, { name: 'IShape', options: 'Circle', methods: 'void Draw()\nint Sides(int lock)' }],
+  strategy: [{ key: 'enum' }, { key: 'string', name: 'Discount', methods: 'void Apply(DateTime day)' }],
+  'chain-of-responsibility': [{ options: 'Only' }, { methods: 'void Handle(string new, int next)' }],
+  'linked-list': [{ doubly: true }, { element: 'int' }, { element: 'string', doubly: true }]
+};
+for (const id of Object.keys(builders)) {
+  for (const [i, change] of [{}, ...VARIANTS[id]].entries()) {
+    const options = { ...defaults(id), ...change };
+    const cs = join(work, `cs-${id}-${i}`), java = join(work, `java-${id}-${i}`);
+    project(cs);
+    for (const f of builders[id].generate('csharp', options)) write(cs, f.file, f.code);
+    for (const f of builders[id].generate('java', options)) write(java, f.file, f.code);
+    if (i === 0) {
+      write(cs, 'Program.cs', HELPERS + readFileSync(join(root, `tests/csharp/${id}.cs`), 'utf8'));
+      run('dotnet', ['run'], cs);
+      write(java, 'Test.java', readFileSync(join(root, `tests/java/${id}/Test.java`), 'utf8'));
+    } else {
+      write(cs, 'Program.cs', 'Console.WriteLine("ok");\n');
+      run('dotnet', ['build'], cs);
+    }
+    javac(java, join(java, 'out'));
+    if (i === 0) run('java', ['-cp', join(java, 'out'), 'Test'], java);
+  }
+  console.log('ok', id);
 }
 
 // Generator: every template and id type, with a spread of option combinations.

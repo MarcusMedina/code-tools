@@ -27,6 +27,23 @@
     }
   },
   {
+    "id": "linked-list",
+    "category": "structures",
+    "title": {
+      "en": "Linked list",
+      "sv": "Länkad lista"
+    },
+    "problem": {
+      "en": "Inserting at the front of an array moves every other element.",
+      "sv": "Att lägga in först i en array flyttar alla andra element."
+    },
+    "avoid": {
+      "en": "Almost always in real code: List<T> or ArrayList is faster to iterate. Write it to learn it.",
+      "sv": "Nästan alltid i riktig kod: List<T> eller ArrayList går snabbare att iterera. Skriv den för att lära dig."
+    },
+    "generator": true
+  },
+  {
     "id": "repository",
     "category": "structures",
     "title": {
@@ -112,6 +129,23 @@
     }
   },
   {
+    "id": "chain-of-responsibility",
+    "category": "patterns",
+    "title": {
+      "en": "Chain of Responsibility",
+      "sv": "Chain of Responsibility"
+    },
+    "problem": {
+      "en": "One method full of if statements decides who may approve what, and every new level rewrites it.",
+      "sv": "En metod full av if-satser avgör vem som får godkänna vad, och varje ny nivå skriver om den."
+    },
+    "avoid": {
+      "en": "When exactly one known object should handle the request. Call it directly.",
+      "sv": "När exakt ett känt objekt ska hantera anropet. Anropa det direkt."
+    },
+    "generator": true
+  },
+  {
     "id": "decorator",
     "category": "patterns",
     "title": {
@@ -155,19 +189,7 @@
       "en": "When a constructor call is clear enough, or your DI container already does the job.",
       "sv": "När ett konstruktoranrop är tydligt nog, eller DI-containern redan gör jobbet."
     },
-    "rename": [
-      "Notifier"
-    ],
-    "files": {
-      "csharp": [
-        "INotifier.cs",
-        "NotifierFactory.cs"
-      ],
-      "java": [
-        "Notifier.java",
-        "NotifierFactory.java"
-      ]
-    }
+    "generator": true
   },
   {
     "id": "observer",
@@ -211,19 +233,7 @@
       "en": "With only two stable variants. An if statement is easier to read.",
       "sv": "Med bara två stabila varianter. En if-sats är lättare att läsa."
     },
-    "rename": [
-      "Shipping"
-    ],
-    "files": {
-      "csharp": [
-        "IShippingStrategy.cs",
-        "Shipping.cs"
-      ],
-      "java": [
-        "ShippingStrategy.java",
-        "ShippingCalculator.java"
-      ]
-    }
+    "generator": true
   },
   {
     "id": "binary-search",

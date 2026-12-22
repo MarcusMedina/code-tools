@@ -1,5 +1,6 @@
 import { initPage, $ } from './app.js';
 import { fileCard } from './cards.js';
+import { builders, defaults } from './builders.js';
 import { rename, isName } from '../library/rename.js';
 
 const category = document.body.dataset.category;
@@ -9,12 +10,12 @@ const pages = {
   algorithms: { en: ['Algorithms', 'Common algorithms, with when not to write them yourself.'], sv: ['Algoritmer', 'Vanliga algoritmer, och när du inte ska skriva dem själv.'] }
 };
 const common = {
-  en: { home: 'Code tools', template: 'Template', language: 'Language', problem: 'The problem', avoid: 'When not to use it', rename: 'Rename', badname: 'Use PascalCase letters and digits.', download: 'Download', failed_load: 'Could not load the template.', note: 'C# assumes .NET 8 or later with ImplicitUsings. Java assumes 17 or later; some templates use Lombok.' },
-  sv: { home: 'Code tools', template: 'Mall', language: 'Språk', problem: 'Problemet', avoid: 'När du inte ska använda det', rename: 'Byt namn på', badname: 'Använd PascalCase med bokstäver och siffror.', download: 'Ladda ner', failed_load: 'Mallen kunde inte laddas.', note: 'C# förutsätter .NET 8 eller senare med ImplicitUsings. Java förutsätter 17 eller senare; vissa mallar använder Lombok.' }
+  en: { home: 'Code tools', template: 'Template', language: 'Language', problem: 'The problem', avoid: 'When not to use it', rename: 'Rename', badname: 'Use PascalCase letters and digits.', download: 'Download', failed_load: 'Could not load the template.', name: 'Interface or class name', options: 'Alternatives, comma or line separated', methods: 'Methods: type name(type arg, …)', key: 'Switch on', none: 'No switch', element: 'Element type (empty = generic T)', doubly: 'Doubly linked', err_name: 'Not a valid name:', err_type: 'Not a valid type:', err_line: 'Cannot read the line:', err_duplicate: 'Name is used twice:', err_empty: 'Fill in at least one.', err_one: 'A chain takes exactly one method.', note: 'C# assumes .NET 8 or later with ImplicitUsings. Java assumes 17 or later; some templates use Lombok.' },
+  sv: { home: 'Code tools', template: 'Mall', language: 'Språk', problem: 'Problemet', avoid: 'När du inte ska använda det', rename: 'Byt namn på', badname: 'Använd PascalCase med bokstäver och siffror.', download: 'Ladda ner', failed_load: 'Mallen kunde inte laddas.', name: 'Interface- eller klassnamn', options: 'Alternativ, med komma eller radbryt', methods: 'Metoder: typ namn(typ arg, …)', key: 'Switcha på', none: 'Ingen switch', element: 'Elementtyp (tomt = generiskt T)', doubly: 'Dubbellänkad', err_name: 'Ogiltigt namn:', err_type: 'Ogiltig typ:', err_line: 'Kan inte tolka raden:', err_duplicate: 'Namnet används två gånger:', err_empty: 'Fyll i minst en.', err_one: 'En kedja tar exakt en metod.', note: 'C# förutsätter .NET 8 eller senare med ImplicitUsings. Java förutsätter 17 eller senare; vissa mallar använder Lombok.' }
 };
 const strings = Object.fromEntries(['en', 'sv'].map(l => [l, { ...common[l], title: pages[category][l][0], lead: pages[category][l][1] }]));
 
-let entries = [], files = [], names = {}, ticket = 0, broken = false;
+let entries = [], files = [], names = {}, values = {}, ticket = 0, broken = false;
 const params = new URLSearchParams(location.search);
 const { t, lang } = initPage(strings, render);
 const current = () => entries.find(e => e.id === $('template').value);
@@ -25,7 +26,7 @@ function render() {
   for (const option of $('template').options) option.textContent = entries.find(e => e.id === option.value).title[lang()];
   $('problem').textContent = entry.problem[lang()];
   $('avoid').textContent = entry.avoid[lang()];
-  $('renames').replaceChildren(...entry.rename.map(from => {
+  $('renames').replaceChildren(...(entry.generator ? builders[entry.id].fields.map(field) : entry.rename.map(from => {
     const label = document.createElement('label');
     label.textContent = `${t('rename')} ${from}`;
     const input = document.createElement('input');
@@ -35,12 +36,36 @@ function render() {
     input.addEventListener('input', () => { names[from] = input.value.trim(); renderFiles(); });
     label.append(input);
     return label;
-  }));
+  })));
   renderFiles();
+}
+
+function field([id, kind]) {
+  const label = document.createElement('label');
+  const select = kind === 'key' || kind === 'optionalKey';
+  const input = document.createElement(select ? 'select' : kind === 'area' ? 'textarea' : 'input');
+  if (select) input.append(...(kind === 'optionalKey' ? [new Option(t('none'), 'none')] : []), new Option('enum', 'enum'), new Option('string', 'string'));
+  if (kind === 'text') input.type = 'text';
+  if (kind === 'check') { input.type = 'checkbox'; input.checked = values[id]; } else input.value = values[id];
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.addEventListener('input', () => { values[id] = kind === 'check' ? input.checked : input.value; renderFiles(); });
+  if (kind === 'check') { label.className = 'check'; label.append(input, t(id)); }
+  else label.append(t(id), input);
+  return label;
+}
+
+function renderGenerated(entry) {
+  let generated = [];
+  $('error').textContent = '';
+  try { generated = builders[entry.id].generate($('language').value, values); }
+  catch (e) { $('error').textContent = `${t(`err_${e.message}`)} ${e.detail ?? ''}`; }
+  $('output').replaceChildren(...generated.map(f => fileCard(f, t)));
 }
 
 function renderFiles() {
   const entry = current();
+  if (entry.generator) return renderGenerated(entry);
   const bad = Object.values(names).some(name => !isName(name));
   $('error').textContent = broken ? t('failed_load') : bad ? t('badname') : '';
   const apply = text => entry.rename.reduce((out, from) => rename(out, from, names[from] ?? from), text);
@@ -59,7 +84,7 @@ async function load() {
   history.replaceState(null, '', `?t=${entry.id}&lang=${language}`);
   let loaded = [];
   try {
-    loaded = await Promise.all(entry.files[language].map(async file =>
+    loaded = await Promise.all((entry.files?.[language] ?? []).map(async file =>
       ({ file, code: await (await get(`../library/${entry.category}/${entry.id}/${language}/${file}`)).text() })));
     broken = false;
   } catch { broken = true; }
@@ -68,13 +93,19 @@ async function load() {
   render();
 }
 
+function reset() {
+  names = {};
+  values = current().generator ? defaults(current().id) : {};
+}
+
 try {
   entries = await (await get('../library/index.json')).json();
   entries = entries.filter(e => e.category === category);
   $('template').append(...entries.map(e => new Option(e.title.en, e.id)));
   if (entries.some(e => e.id === params.get('t'))) $('template').value = params.get('t');
   if (params.get('lang') === 'java') $('language').value = 'java';
-  $('template').addEventListener('input', () => { names = {}; load(); });
+  reset();
+  $('template').addEventListener('input', () => { reset(); load(); });
   $('language').addEventListener('input', load);
   await load();
 } catch { broken = true; render(); }

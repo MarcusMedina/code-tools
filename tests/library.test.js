@@ -9,7 +9,7 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 test('index.json is up to date and every listed file exists', () => {
   assert.equal(read('library/index.json'), buildIndex(), 'run: node scripts/build-index.mjs');
   for (const e of JSON.parse(read('library/index.json')))
-    for (const [language, files] of Object.entries(e.files))
+    for (const [language, files] of Object.entries(e.files ?? {}))
       for (const file of files) assert.ok(existsSync(new URL(`../library/${e.category}/${e.id}/${language}/${file}`, import.meta.url)), file);
 });
 

@@ -1,2 +1,3 @@
-Check(NotifierFactory.Create("SMS").Send("hi") == "sms: hi");
-Throws<ArgumentException>(() => NotifierFactory.Create("pigeon"));
+Check(NotifierFactory.Create(NotifierKind.Email) is EmailNotifier);
+Check(NotifierFactory.Create(NotifierKind.Push) is PushNotifier);
+Throws<ArgumentOutOfRangeException>(() => NotifierFactory.Create((NotifierKind)99));

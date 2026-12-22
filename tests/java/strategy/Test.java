@@ -1,12 +1,10 @@
 import java.math.BigDecimal;
 
 public class Test {
-    static void check(boolean ok) {
-        if (!ok) throw new AssertionError();
-    }
-
-    public static void main(String[] args) throws Exception {
-        var calculator = new ShippingCalculator(ShippingCalculator.STANDARD);
-        check(calculator.total(BigDecimal.valueOf(100), BigDecimal.valueOf(2)).intValue() == 159);
+    public static void main(String[] args) {
+        ShippingStrategy flat = weight -> BigDecimal.TEN;
+        if (!new ShippingContext(flat).price(BigDecimal.ONE).equals(BigDecimal.TEN)) {
+            throw new AssertionError();
+        }
     }
 }

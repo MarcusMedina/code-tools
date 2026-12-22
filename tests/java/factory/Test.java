@@ -1,9 +1,12 @@
 public class Test {
-    static void check(boolean ok) {
-        if (!ok) throw new AssertionError();
+    public static void main(String[] args) {
+        check(NotifierFactory.create(NotifierKind.EMAIL) instanceof EmailNotifier);
+        check(NotifierFactory.create(NotifierKind.PUSH) instanceof PushNotifier);
     }
 
-    public static void main(String[] args) throws Exception {
-        check(NotifierFactory.create("SMS").send("hi").equals("sms: hi"));
+    static void check(boolean ok) {
+        if (!ok) {
+            throw new AssertionError();
+        }
     }
 }
