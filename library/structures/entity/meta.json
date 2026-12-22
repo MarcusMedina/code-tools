@@ -1,0 +1,27 @@
+{
+  "id": "entity",
+  "category": "structures",
+  "title": {
+    "en": "Entity",
+    "sv": "Entitet"
+  },
+  "problem": {
+    "en": "Two customers can have the same name and still be different customers. Identity must follow an id, not the values.",
+    "sv": "Två kunder kan heta likadant och ändå vara olika kunder. Identiteten måste följa ett id, inte värdena."
+  },
+  "avoid": {
+    "en": "For values without identity, such as money or an address. Use a value object.",
+    "sv": "För värden utan identitet, som pengar eller en adress. Använd ett värdeobjekt."
+  },
+  "rename": [
+    "Customer"
+  ],
+  "files": {
+    "csharp": [
+      "Customer.cs"
+    ],
+    "java": [
+      "Customer.java"
+    ]
+  }
+}

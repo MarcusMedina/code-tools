@@ -1,0 +1,27 @@
+{
+  "id": "value-object",
+  "category": "structures",
+  "title": {
+    "en": "Value object",
+    "sv": "Värdeobjekt"
+  },
+  "problem": {
+    "en": "A decimal for money says nothing about currency, so kronor and euro get added by mistake.",
+    "sv": "Ett decimaltal för pengar säger inget om valuta, så kronor och euro adderas av misstag."
+  },
+  "avoid": {
+    "en": "When the value has no rules and no behaviour. A plain type is enough then.",
+    "sv": "När värdet saknar regler och beteende. Då räcker en vanlig typ."
+  },
+  "rename": [
+    "Money"
+  ],
+  "files": {
+    "csharp": [
+      "Money.cs"
+    ],
+    "java": [
+      "Money.java"
+    ]
+  }
+}

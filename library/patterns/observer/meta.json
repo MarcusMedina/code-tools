@@ -1,0 +1,27 @@
+{
+  "id": "observer",
+  "category": "patterns",
+  "title": {
+    "en": "Observer",
+    "sv": "Observer"
+  },
+  "problem": {
+    "en": "When stock changes, the warehouse class calls mail, logging and the web shop directly.",
+    "sv": "När lagret ändras anropar lagerklassen mejl, loggning och webbshop direkt."
+  },
+  "avoid": {
+    "en": "When there is one listener. Forgetting to unsubscribe also leaks memory.",
+    "sv": "När det finns en enda lyssnare. Glömd avprenumerering läcker dessutom minne."
+  },
+  "rename": [
+    "Stock"
+  ],
+  "files": {
+    "csharp": [
+      "Stock.cs"
+    ],
+    "java": [
+      "Stock.java"
+    ]
+  }
+}

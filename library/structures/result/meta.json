@@ -1,0 +1,27 @@
+{
+  "id": "result",
+  "category": "structures",
+  "title": {
+    "en": "Result type",
+    "sv": "Result-typ"
+  },
+  "problem": {
+    "en": "Expected failures thrown as exceptions are invisible in the signature, so callers forget them.",
+    "sv": "Väntade fel som kastas som exceptions syns inte i signaturen, så anroparen glömmer dem."
+  },
+  "avoid": {
+    "en": "For bugs and truly unexpected failures. Let those throw.",
+    "sv": "För buggar och verkligt oväntade fel. Låt dem kasta."
+  },
+  "rename": [
+    "Result"
+  ],
+  "files": {
+    "csharp": [
+      "Result.cs"
+    ],
+    "java": [
+      "Result.java"
+    ]
+  }
+}

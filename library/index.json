@@ -1,0 +1,328 @@
+[
+  {
+    "id": "entity",
+    "category": "structures",
+    "title": {
+      "en": "Entity",
+      "sv": "Entitet"
+    },
+    "problem": {
+      "en": "Two customers can have the same name and still be different customers. Identity must follow an id, not the values.",
+      "sv": "Två kunder kan heta likadant och ändå vara olika kunder. Identiteten måste följa ett id, inte värdena."
+    },
+    "avoid": {
+      "en": "For values without identity, such as money or an address. Use a value object.",
+      "sv": "För värden utan identitet, som pengar eller en adress. Använd ett värdeobjekt."
+    },
+    "rename": [
+      "Customer"
+    ],
+    "files": {
+      "csharp": [
+        "Customer.cs"
+      ],
+      "java": [
+        "Customer.java"
+      ]
+    }
+  },
+  {
+    "id": "repository",
+    "category": "structures",
+    "title": {
+      "en": "Repository",
+      "sv": "Repository"
+    },
+    "problem": {
+      "en": "Business code full of database calls cannot be tested without a database.",
+      "sv": "Affärskod full av databasanrop går inte att testa utan databas."
+    },
+    "avoid": {
+      "en": "For simple CRUD on top of an ORM that already gives you what you need.",
+      "sv": "För enkel CRUD ovanpå en ORM som redan ger det du behöver."
+    },
+    "rename": [
+      "Order"
+    ],
+    "files": {
+      "csharp": [
+        "Order.cs",
+        "IOrderRepository.cs",
+        "InMemoryOrderRepository.cs"
+      ],
+      "java": [
+        "Order.java",
+        "OrderRepository.java",
+        "InMemoryOrderRepository.java"
+      ]
+    }
+  },
+  {
+    "id": "result",
+    "category": "structures",
+    "title": {
+      "en": "Result type",
+      "sv": "Result-typ"
+    },
+    "problem": {
+      "en": "Expected failures thrown as exceptions are invisible in the signature, so callers forget them.",
+      "sv": "Väntade fel som kastas som exceptions syns inte i signaturen, så anroparen glömmer dem."
+    },
+    "avoid": {
+      "en": "For bugs and truly unexpected failures. Let those throw.",
+      "sv": "För buggar och verkligt oväntade fel. Låt dem kasta."
+    },
+    "rename": [
+      "Result"
+    ],
+    "files": {
+      "csharp": [
+        "Result.cs"
+      ],
+      "java": [
+        "Result.java"
+      ]
+    }
+  },
+  {
+    "id": "value-object",
+    "category": "structures",
+    "title": {
+      "en": "Value object",
+      "sv": "Värdeobjekt"
+    },
+    "problem": {
+      "en": "A decimal for money says nothing about currency, so kronor and euro get added by mistake.",
+      "sv": "Ett decimaltal för pengar säger inget om valuta, så kronor och euro adderas av misstag."
+    },
+    "avoid": {
+      "en": "When the value has no rules and no behaviour. A plain type is enough then.",
+      "sv": "När värdet saknar regler och beteende. Då räcker en vanlig typ."
+    },
+    "rename": [
+      "Money"
+    ],
+    "files": {
+      "csharp": [
+        "Money.cs"
+      ],
+      "java": [
+        "Money.java"
+      ]
+    }
+  },
+  {
+    "id": "decorator",
+    "category": "patterns",
+    "title": {
+      "en": "Decorator",
+      "sv": "Decorator"
+    },
+    "problem": {
+      "en": "Logging and caching creep into the class whose only job was to fetch a price.",
+      "sv": "Loggning och cachning kryper in i klassen vars enda jobb var att hämta ett pris."
+    },
+    "avoid": {
+      "en": "When the order of the layers matters in ways nobody can see from the outside.",
+      "sv": "När lagrens ordning spelar roll på sätt som ingen ser utifrån."
+    },
+    "rename": [
+      "Price"
+    ],
+    "files": {
+      "csharp": [
+        "IPriceSource.cs",
+        "CachedPriceSource.cs"
+      ],
+      "java": [
+        "PriceSource.java",
+        "CachedPriceSource.java"
+      ]
+    }
+  },
+  {
+    "id": "factory",
+    "category": "patterns",
+    "title": {
+      "en": "Factory",
+      "sv": "Factory"
+    },
+    "problem": {
+      "en": "The code that sends a message also has to know how every kind of sender is built.",
+      "sv": "Koden som skickar ett meddelande måste också veta hur varje sorts avsändare byggs."
+    },
+    "avoid": {
+      "en": "When a constructor call is clear enough, or your DI container already does the job.",
+      "sv": "När ett konstruktoranrop är tydligt nog, eller DI-containern redan gör jobbet."
+    },
+    "rename": [
+      "Notifier"
+    ],
+    "files": {
+      "csharp": [
+        "INotifier.cs",
+        "NotifierFactory.cs"
+      ],
+      "java": [
+        "Notifier.java",
+        "NotifierFactory.java"
+      ]
+    }
+  },
+  {
+    "id": "observer",
+    "category": "patterns",
+    "title": {
+      "en": "Observer",
+      "sv": "Observer"
+    },
+    "problem": {
+      "en": "When stock changes, the warehouse class calls mail, logging and the web shop directly.",
+      "sv": "När lagret ändras anropar lagerklassen mejl, loggning och webbshop direkt."
+    },
+    "avoid": {
+      "en": "When there is one listener. Forgetting to unsubscribe also leaks memory.",
+      "sv": "När det finns en enda lyssnare. Glömd avprenumerering läcker dessutom minne."
+    },
+    "rename": [
+      "Stock"
+    ],
+    "files": {
+      "csharp": [
+        "Stock.cs"
+      ],
+      "java": [
+        "Stock.java"
+      ]
+    }
+  },
+  {
+    "id": "strategy",
+    "category": "patterns",
+    "title": {
+      "en": "Strategy",
+      "sv": "Strategy"
+    },
+    "problem": {
+      "en": "A growing switch decides how shipping is priced, and every new carrier means editing it.",
+      "sv": "En växande switch avgör fraktpriset, och varje ny transportör kräver att den ändras."
+    },
+    "avoid": {
+      "en": "With only two stable variants. An if statement is easier to read.",
+      "sv": "Med bara två stabila varianter. En if-sats är lättare att läsa."
+    },
+    "rename": [
+      "Shipping"
+    ],
+    "files": {
+      "csharp": [
+        "IShippingStrategy.cs",
+        "Shipping.cs"
+      ],
+      "java": [
+        "ShippingStrategy.java",
+        "ShippingCalculator.java"
+      ]
+    }
+  },
+  {
+    "id": "binary-search",
+    "category": "algorithms",
+    "title": {
+      "en": "Binary search",
+      "sv": "Binärsökning"
+    },
+    "problem": {
+      "en": "Finding one item in a million sorted ones by looking from the start takes a million steps. Halving takes twenty.",
+      "sv": "Att leta från början bland en miljon sorterade element tar en miljon steg. Halvering tar tjugo."
+    },
+    "avoid": {
+      "en": "In production, use the built-in search. On unsorted data the answer is wrong.",
+      "sv": "Använd den inbyggda sökningen i produktion. På osorterad data blir svaret fel."
+    },
+    "rename": [],
+    "files": {
+      "csharp": [
+        "BinarySearch.cs"
+      ],
+      "java": [
+        "BinarySearch.java"
+      ]
+    }
+  },
+  {
+    "id": "graph-search",
+    "category": "algorithms",
+    "title": {
+      "en": "BFS and DFS",
+      "sv": "BFS och DFS"
+    },
+    "problem": {
+      "en": "You need every page, room or dependency reachable from a starting point, without looping forever.",
+      "sv": "Du behöver alla sidor, rum eller beroenden som nås från en startpunkt, utan att fastna i en loop."
+    },
+    "avoid": {
+      "en": "For weighted shortest paths. Use Dijkstra or A*.",
+      "sv": "För kortaste vägen med vikter. Använd Dijkstra eller A*."
+    },
+    "rename": [],
+    "files": {
+      "csharp": [
+        "GraphSearch.cs"
+      ],
+      "java": [
+        "GraphSearch.java"
+      ]
+    }
+  },
+  {
+    "id": "quicksort",
+    "category": "algorithms",
+    "title": {
+      "en": "Quicksort",
+      "sv": "Quicksort"
+    },
+    "problem": {
+      "en": "Comparing every item with every other grows with the square of the size. Splitting around a pivot does far better.",
+      "sv": "Att jämföra alla med alla växer kvadratiskt. Att dela kring en pivot går mycket bättre."
+    },
+    "avoid": {
+      "en": "In production, use the built-in sort. Quicksort is not stable.",
+      "sv": "Använd den inbyggda sorteringen i produktion. Quicksort är inte stabil."
+    },
+    "rename": [],
+    "files": {
+      "csharp": [
+        "QuickSort.cs"
+      ],
+      "java": [
+        "QuickSort.java"
+      ]
+    }
+  },
+  {
+    "id": "retry",
+    "category": "algorithms",
+    "title": {
+      "en": "Retry with backoff",
+      "sv": "Retry med backoff"
+    },
+    "problem": {
+      "en": "A network call fails now and then, and hammering the service at once makes it worse.",
+      "sv": "Ett nätverksanrop misslyckas ibland, och att hamra direkt igen gör det värre."
+    },
+    "avoid": {
+      "en": "On calls that are not idempotent, such as a payment. In larger systems, use a resilience library.",
+      "sv": "På anrop som inte är idempotenta, som en betalning. I större system, använd ett resiliensbibliotek."
+    },
+    "rename": [],
+    "files": {
+      "csharp": [
+        "Retry.cs"
+      ],
+      "java": [
+        "Retry.java"
+      ]
+    }
+  }
+]

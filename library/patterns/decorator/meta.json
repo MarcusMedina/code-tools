@@ -1,0 +1,29 @@
+{
+  "id": "decorator",
+  "category": "patterns",
+  "title": {
+    "en": "Decorator",
+    "sv": "Decorator"
+  },
+  "problem": {
+    "en": "Logging and caching creep into the class whose only job was to fetch a price.",
+    "sv": "Loggning och cachning kryper in i klassen vars enda jobb var att hämta ett pris."
+  },
+  "avoid": {
+    "en": "When the order of the layers matters in ways nobody can see from the outside.",
+    "sv": "När lagrens ordning spelar roll på sätt som ingen ser utifrån."
+  },
+  "rename": [
+    "Price"
+  ],
+  "files": {
+    "csharp": [
+      "IPriceSource.cs",
+      "CachedPriceSource.cs"
+    ],
+    "java": [
+      "PriceSource.java",
+      "CachedPriceSource.java"
+    ]
+  }
+}

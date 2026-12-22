@@ -1,0 +1,25 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Fetch Java libraries
+        run: |
+          curl -sSfLo lombok.jar https://repo1.maven.org/maven2/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar
+          curl -sSfLo bson.jar https://repo1.maven.org/maven2/org/mongodb/bson/5.2.1/bson-5.2.1.jar
+      - run: npm test
+      - run: LOMBOK="$PWD/lombok.jar" BSON="$PWD/bson.jar" npm run verify

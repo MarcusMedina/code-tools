@@ -1,0 +1,29 @@
+{
+  "id": "factory",
+  "category": "patterns",
+  "title": {
+    "en": "Factory",
+    "sv": "Factory"
+  },
+  "problem": {
+    "en": "The code that sends a message also has to know how every kind of sender is built.",
+    "sv": "Koden som skickar ett meddelande måste också veta hur varje sorts avsändare byggs."
+  },
+  "avoid": {
+    "en": "When a constructor call is clear enough, or your DI container already does the job.",
+    "sv": "När ett konstruktoranrop är tydligt nog, eller DI-containern redan gör jobbet."
+  },
+  "rename": [
+    "Notifier"
+  ],
+  "files": {
+    "csharp": [
+      "INotifier.cs",
+      "NotifierFactory.cs"
+    ],
+    "java": [
+      "Notifier.java",
+      "NotifierFactory.java"
+    ]
+  }
+}

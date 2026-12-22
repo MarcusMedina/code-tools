@@ -1,0 +1,25 @@
+{
+  "id": "binary-search",
+  "category": "algorithms",
+  "title": {
+    "en": "Binary search",
+    "sv": "Binärsökning"
+  },
+  "problem": {
+    "en": "Finding one item in a million sorted ones by looking from the start takes a million steps. Halving takes twenty.",
+    "sv": "Att leta från början bland en miljon sorterade element tar en miljon steg. Halvering tar tjugo."
+  },
+  "avoid": {
+    "en": "In production, use the built-in search. On unsorted data the answer is wrong.",
+    "sv": "Använd den inbyggda sökningen i produktion. På osorterad data blir svaret fel."
+  },
+  "rename": [],
+  "files": {
+    "csharp": [
+      "BinarySearch.cs"
+    ],
+    "java": [
+      "BinarySearch.java"
+    ]
+  }
+}

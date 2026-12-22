@@ -1,0 +1,29 @@
+{
+  "id": "strategy",
+  "category": "patterns",
+  "title": {
+    "en": "Strategy",
+    "sv": "Strategy"
+  },
+  "problem": {
+    "en": "A growing switch decides how shipping is priced, and every new carrier means editing it.",
+    "sv": "En växande switch avgör fraktpriset, och varje ny transportör kräver att den ändras."
+  },
+  "avoid": {
+    "en": "With only two stable variants. An if statement is easier to read.",
+    "sv": "Med bara två stabila varianter. En if-sats är lättare att läsa."
+  },
+  "rename": [
+    "Shipping"
+  ],
+  "files": {
+    "csharp": [
+      "IShippingStrategy.cs",
+      "Shipping.cs"
+    ],
+    "java": [
+      "ShippingStrategy.java",
+      "ShippingCalculator.java"
+    ]
+  }
+}

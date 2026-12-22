@@ -1,0 +1,31 @@
+{
+  "id": "repository",
+  "category": "structures",
+  "title": {
+    "en": "Repository",
+    "sv": "Repository"
+  },
+  "problem": {
+    "en": "Business code full of database calls cannot be tested without a database.",
+    "sv": "Affärskod full av databasanrop går inte att testa utan databas."
+  },
+  "avoid": {
+    "en": "For simple CRUD on top of an ORM that already gives you what you need.",
+    "sv": "För enkel CRUD ovanpå en ORM som redan ger det du behöver."
+  },
+  "rename": [
+    "Order"
+  ],
+  "files": {
+    "csharp": [
+      "Order.cs",
+      "IOrderRepository.cs",
+      "InMemoryOrderRepository.cs"
+    ],
+    "java": [
+      "Order.java",
+      "OrderRepository.java",
+      "InMemoryOrderRepository.java"
+    ]
+  }
+}

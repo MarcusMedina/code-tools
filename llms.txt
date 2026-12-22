@@ -1,0 +1,6 @@
+# Code tools
+
+> C# and Java templates and a class generator, in English and Swedish.
+
+- [Code templates](https://marcusmedina.github.io/code-tools/): structures, design patterns and algorithms, each starting with the problem.
+- [Class generator](https://marcusmedina.github.io/code-tools/generator/): classes with constructor, comparison, builder and MongoDB id.

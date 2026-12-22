@@ -1,0 +1,25 @@
+{
+  "id": "graph-search",
+  "category": "algorithms",
+  "title": {
+    "en": "BFS and DFS",
+    "sv": "BFS och DFS"
+  },
+  "problem": {
+    "en": "You need every page, room or dependency reachable from a starting point, without looping forever.",
+    "sv": "Du behöver alla sidor, rum eller beroenden som nås från en startpunkt, utan att fastna i en loop."
+  },
+  "avoid": {
+    "en": "For weighted shortest paths. Use Dijkstra or A*.",
+    "sv": "För kortaste vägen med vikter. Använd Dijkstra eller A*."
+  },
+  "rename": [],
+  "files": {
+    "csharp": [
+      "GraphSearch.cs"
+    ],
+    "java": [
+      "GraphSearch.java"
+    ]
+  }
+}

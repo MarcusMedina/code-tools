@@ -1,0 +1,25 @@
+{
+  "id": "quicksort",
+  "category": "algorithms",
+  "title": {
+    "en": "Quicksort",
+    "sv": "Quicksort"
+  },
+  "problem": {
+    "en": "Comparing every item with every other grows with the square of the size. Splitting around a pivot does far better.",
+    "sv": "Att jämföra alla med alla växer kvadratiskt. Att dela kring en pivot går mycket bättre."
+  },
+  "avoid": {
+    "en": "In production, use the built-in sort. Quicksort is not stable.",
+    "sv": "Använd den inbyggda sorteringen i produktion. Quicksort är inte stabil."
+  },
+  "rename": [],
+  "files": {
+    "csharp": [
+      "QuickSort.cs"
+    ],
+    "java": [
+      "QuickSort.java"
+    ]
+  }
+}

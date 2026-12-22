@@ -1,0 +1,25 @@
+{
+  "id": "retry",
+  "category": "algorithms",
+  "title": {
+    "en": "Retry with backoff",
+    "sv": "Retry med backoff"
+  },
+  "problem": {
+    "en": "A network call fails now and then, and hammering the service at once makes it worse.",
+    "sv": "Ett nätverksanrop misslyckas ibland, och att hamra direkt igen gör det värre."
+  },
+  "avoid": {
+    "en": "On calls that are not idempotent, such as a payment. In larger systems, use a resilience library.",
+    "sv": "På anrop som inte är idempotenta, som en betalning. I större system, använd ett resiliensbibliotek."
+  },
+  "rename": [],
+  "files": {
+    "csharp": [
+      "Retry.cs"
+    ],
+    "java": [
+      "Retry.java"
+    ]
+  }
+}
