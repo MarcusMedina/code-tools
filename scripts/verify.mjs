@@ -11,6 +11,7 @@ import { templates } from '../objects/templates.js';
 import { builders, defaults } from '../shared/builders.js';
 import { architecture } from '../shared/builders/architecture.js';
 import { verifyArchitecture } from './verify-architecture.mjs';
+import { verifyLayout } from './verify-layout.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const work = mkdtempSync(join(tmpdir(), 'verify-'));
@@ -71,6 +72,7 @@ const VARIANTS = {
   'linked-list': [{ doubly: true }, { element: 'int' }, { element: 'string', doubly: true }]
 };
 await verifyArchitecture({ work, run, write, javac });
+verifyLayout({ root, work, run, write, javac, project });
 
 for (const id of Object.keys(builders).filter(id => !architecture[id])) {
   const test = join(root, `tests/csharp/${id}.cs`);

@@ -18,3 +18,5 @@ The site has no build step. Serve the folder with `python3 -m http.server`.
 ☕ [Buy me a coffee](https://ko-fi.com/marcusmedina)
 
 MIT License.
+
+Every page can download its files as a zip, sorted into folders (`Models/`, `Builders/`, `Interfaces/` and so on) with matching namespaces or packages.

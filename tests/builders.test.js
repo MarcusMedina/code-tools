@@ -1,3 +1,4 @@
+import { layout, zipPaths } from '../shared/layout.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { builders, defaults } from '../shared/builders.js';
@@ -41,4 +42,12 @@ test('architecture files are relative paths named after the solution', () => {
       for (const { file } of run(id, language, { name: 'Library' })) assert.match(file, /^(STRUCTURE\.txt|(src\/Library|library\/)[\w./]*)$/);
     }
   }
+});
+
+test('zip folders: interfaces, builders and families get their own namespace', () => {
+  const files = layout(run('factory', 'csharp'), { language: 'csharp', project: 'Demo', category: 'patterns' });
+  const factory = files.find(f => f.file === 'Factories/NotifierFactory.cs');
+  assert.match(factory.code, /using Demo\.Interfaces;[\s\S]*namespace Demo\.Factories;/);
+  assert.ok(files.some(f => f.file === 'Notifiers/EmailNotifier.cs'));
+  assert.deepEqual(zipPaths([{ file: 'Interfaces/A.java' }], 'java', 'My.App'), [{ file: 'my/app/interfaces/A.java' }]);
 });

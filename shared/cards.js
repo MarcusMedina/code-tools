@@ -1,11 +1,12 @@
 import { copyButton } from './app.js';
 import { tokenize } from './highlight.js';
+import { zip } from './zip.js';
 
-function download(file, code) {
-  const url = URL.createObjectURL(new Blob([code], { type: 'text/plain' }));
+function download(file, content, type = 'text/plain') {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = file;
+  a.download = file.slice(file.lastIndexOf('/') + 1);
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -32,3 +33,5 @@ export function fileCard({ file, code }, t) {
   card.append(element('h2', file), row, pre);
   return card;
 }
+
+export const downloadZip = (name, files) => download(`${name}.zip`, zip(files), 'application/zip');

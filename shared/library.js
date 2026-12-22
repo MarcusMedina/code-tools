@@ -1,5 +1,6 @@
 import { initPage, $ } from './app.js';
-import { fileCard } from './cards.js';
+import { fileCard, downloadZip } from './cards.js';
+import { layout, zipPaths, isProjectName } from './layout.js';
 import { builders, defaults } from './builders.js';
 import { rename, isName } from '../library/rename.js';
 
@@ -13,12 +14,12 @@ const pages = {
   algorithms: { en: ['Algorithms', 'Common algorithms, with when not to write them yourself.'], sv: ['Algoritmer', 'Vanliga algoritmer, och när du inte ska skriva dem själv.'] }
 };
 const common = {
-  en: { home: 'Code tools', template: 'Template', language: 'Language', problem: 'The problem', avoid: 'When not to use it', rename: 'Rename', badname: 'Use PascalCase letters and digits.', download: 'Download', failed_load: 'Could not load the template.', name: 'Interface or class name', options: 'Alternatives, comma or line separated', methods: 'Methods: type name(type arg, …)', key: 'Switch on', none: 'No switch', element: 'Element type (empty = generic T)', input: 'Type that flows through', doubly: 'Doubly linked', model: 'Model', key_link: 'Get an API key →', docs_link: 'Read the documentation →', install_link: 'Get the program →', env: 'Then set the environment variable', referral: '(referral link: the author gets something if you sign up)', err_name: 'Not a valid name:', err_type: 'Not a valid type:', err_line: 'Cannot read the line:', err_duplicate: 'Name is used twice:', err_empty: 'Fill in at least one.', err_one: 'A chain takes exactly one method.', note: 'C# assumes .NET 8 or later with ImplicitUsings. Java assumes 17 or later; some templates use Lombok.' },
-  sv: { home: 'Code tools', template: 'Mall', language: 'Språk', problem: 'Problemet', avoid: 'När du inte ska använda det', rename: 'Byt namn på', badname: 'Använd PascalCase med bokstäver och siffror.', download: 'Ladda ner', failed_load: 'Mallen kunde inte laddas.', name: 'Interface- eller klassnamn', options: 'Alternativ, med komma eller radbryt', methods: 'Metoder: typ namn(typ arg, …)', key: 'Switcha på', none: 'Ingen switch', element: 'Elementtyp (tomt = generiskt T)', input: 'Typ som går genom stegen', doubly: 'Dubbellänkad', model: 'Modell', key_link: 'Skaffa en API-nyckel →', docs_link: 'Läs dokumentationen →', install_link: 'Hämta programmet →', env: 'Sätt sedan miljövariabeln', referral: '(referrallänk: upphovsmannen får något om du registrerar dig)', err_name: 'Ogiltigt namn:', err_type: 'Ogiltig typ:', err_line: 'Kan inte tolka raden:', err_duplicate: 'Namnet används två gånger:', err_empty: 'Fyll i minst en.', err_one: 'En kedja tar exakt en metod.', note: 'C# förutsätter .NET 8 eller senare med ImplicitUsings. Java förutsätter 17 eller senare; vissa mallar använder Lombok.' }
+  en: { home: 'Code tools', template: 'Template', language: 'Language', problem: 'The problem', avoid: 'When not to use it', rename: 'Rename', badname: 'Use PascalCase letters and digits.', download: 'Download', zip: 'Download all (zip)', project: 'Project name', failed_load: 'Could not load the template.', name: 'Interface or class name', options: 'Alternatives, comma or line separated', methods: 'Methods: type name(type arg, …)', key: 'Switch on', none: 'No switch', element: 'Element type (empty = generic T)', input: 'Type that flows through', doubly: 'Doubly linked', model: 'Model', key_link: 'Get an API key →', docs_link: 'Read the documentation →', install_link: 'Get the program →', env: 'Then set the environment variable', referral: '(referral link: the author gets something if you sign up)', err_name: 'Not a valid name:', err_type: 'Not a valid type:', err_line: 'Cannot read the line:', err_duplicate: 'Name is used twice:', err_empty: 'Fill in at least one.', err_one: 'A chain takes exactly one method.', note: 'C# assumes .NET 8 or later with ImplicitUsings. Java assumes 17 or later; some templates use Lombok.' },
+  sv: { home: 'Code tools', template: 'Mall', language: 'Språk', problem: 'Problemet', avoid: 'När du inte ska använda det', rename: 'Byt namn på', badname: 'Använd PascalCase med bokstäver och siffror.', download: 'Ladda ner', zip: 'Ladda ner allt (zip)', project: 'Projektnamn', failed_load: 'Mallen kunde inte laddas.', name: 'Interface- eller klassnamn', options: 'Alternativ, med komma eller radbryt', methods: 'Metoder: typ namn(typ arg, …)', key: 'Switcha på', none: 'Ingen switch', element: 'Elementtyp (tomt = generiskt T)', input: 'Typ som går genom stegen', doubly: 'Dubbellänkad', model: 'Modell', key_link: 'Skaffa en API-nyckel →', docs_link: 'Läs dokumentationen →', install_link: 'Hämta programmet →', env: 'Sätt sedan miljövariabeln', referral: '(referrallänk: upphovsmannen får något om du registrerar dig)', err_name: 'Ogiltigt namn:', err_type: 'Ogiltig typ:', err_line: 'Kan inte tolka raden:', err_duplicate: 'Namnet används två gånger:', err_empty: 'Fyll i minst en.', err_one: 'En kedja tar exakt en metod.', note: 'C# förutsätter .NET 8 eller senare med ImplicitUsings. Java förutsätter 17 eller senare; vissa mallar använder Lombok.' }
 };
 const strings = Object.fromEntries(['en', 'sv'].map(l => [l, { ...common[l], title: pages[category][l][0], lead: pages[category][l][1] }]));
 
-let entries = [], files = [], names = {}, values = {}, ticket = 0, broken = false;
+let entries = [], files = [], names = {}, values = {}, packed = null, ticket = 0, broken = false;
 const params = new URLSearchParams(location.search);
 const { t, lang } = initPage(strings, render);
 const current = () => entries.find(e => e.id === $('template').value);
@@ -77,12 +78,27 @@ function field([id, kind]) {
   return label;
 }
 
+// Architecture templates already come with their own folders.
+function show(plain, entry) {
+  const project = $('project').value.trim() || 'Demo';
+  const laidOut = entry.category === 'architecture';
+  const valid = laidOut || isProjectName(project);
+  if (!valid) $('error').textContent = t('badname');
+  const options = { language: $('language').value, project, category: entry.category, id: entry.id };
+  const shown = !valid ? [] : laidOut ? plain : layout(plain, options);
+  const name = laidOut ? (values.name || entry.id) : project;
+  packed = !shown.length ? null : { name, files: laidOut ? shown.map(f => ({ ...f, file: `${name}/${f.file}` })) : zipPaths(shown, options.language, project) };
+  $('packing').hidden = laidOut;
+  $('zip').disabled = !packed;
+  $('output').replaceChildren(...shown.map(f => fileCard(f, t)));
+}
+
 function renderGenerated(entry) {
   let generated = [];
   $('error').textContent = '';
   try { generated = builders[entry.id].generate($('language').value, values); }
   catch (e) { $('error').textContent = `${t(`err_${e.message}`)} ${e.detail ?? ''}`; }
-  $('output').replaceChildren(...generated.map(f => fileCard(f, t)));
+  show(generated, entry);
 }
 
 function renderFiles() {
@@ -91,7 +107,7 @@ function renderFiles() {
   const bad = Object.values(names).some(name => !isName(name));
   $('error').textContent = broken ? t('failed_load') : bad ? t('badname') : '';
   const apply = text => entry.rename.reduce((out, from) => rename(out, from, names[from] ?? from), text);
-  $('output').replaceChildren(...files.map(f => fileCard({ file: apply(f.file), code: apply(f.code) }, t)));
+  show(files.map(f => ({ file: apply(f.file), code: apply(f.code) })), entry);
 }
 
 async function get(url) {
@@ -119,6 +135,9 @@ function reset() {
   names = {};
   values = current().generator ? defaults(current().id) : {};
 }
+
+$('project').addEventListener('input', render);
+$('zip').addEventListener('click', () => packed && downloadZip(packed.name, packed.files));
 
 try {
   entries = await (await get('../library/index.json')).json();

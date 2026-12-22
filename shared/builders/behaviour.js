@@ -68,7 +68,7 @@ export const pipeline = {
       return unique([
         javaFile(step, `public interface ${step} {\n    ${type} run(${type} input);\n}\n`),
         ...options.map(o => javaFile(o + step, `public class ${o}${step} implements ${step} {\n    @Override\n    public ${type} run(${type} input) {\n        return input; // TODO: ${o}\n    }\n}\n`)),
-        javaFile(line, `import java.util.List;\n\npublic class ${line} {\n    private final List<${step}> steps;\n\n    ${line}(List<${step}> steps) {\n        this.steps = List.copyOf(steps);\n    }\n\n    public ${type} run(${type} input) {\n        for (var step : this.steps) {\n            input = step.run(input);\n        }\n        return input;\n    }\n}\n`),
+        javaFile(line, `import java.util.List;\n\npublic class ${line} {\n    private final List<${step}> steps;\n\n    public ${line}(List<${step}> steps) {\n        this.steps = List.copyOf(steps);\n    }\n\n    public ${type} run(${type} input) {\n        for (var step : this.steps) {\n            input = step.run(input);\n        }\n        return input;\n    }\n}\n`),
         javaFile(builder, `import java.util.ArrayList;\nimport java.util.List;\n\npublic class ${builder} {\n    private final List<${step}> steps = new ArrayList<>();\n\n    public ${builder} use(${step} step) {\n        this.steps.add(step);\n        return this;\n    }\n\n    public ${line} build() {\n        return new ${line}(this.steps);\n    }\n}\n`)
       ]);
     }
