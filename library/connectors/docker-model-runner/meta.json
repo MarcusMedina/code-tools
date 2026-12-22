@@ -1,0 +1,22 @@
+{
+  "id": "docker-model-runner",
+  "category": "connectors",
+  "order": 7,
+  "title": {
+    "en": "Docker Model Runner",
+    "sv": "Docker Model Runner"
+  },
+  "problem": {
+    "en": "Your project already runs in Docker and the model should be part of the same setup.",
+    "sv": "Projektet körs redan i Docker och modellen ska ingå i samma uppsättning."
+  },
+  "avoid": {
+    "en": "Without Docker. TCP access also has to be switched on first.",
+    "sv": "Utan Docker. TCP-åtkomsten måste dessutom slås på först."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://docs.docker.com/ai/model-runner/",
+    "kind": "install"
+  }
+}

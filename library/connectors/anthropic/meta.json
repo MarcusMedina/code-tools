@@ -1,0 +1,23 @@
+{
+  "id": "anthropic",
+  "category": "connectors",
+  "order": 2,
+  "title": {
+    "en": "Anthropic (Claude)",
+    "sv": "Anthropic (Claude)"
+  },
+  "problem": {
+    "en": "Claude has its own API: other headers, and the system prompt is sent separately.",
+    "sv": "Claude har ett eget API: andra headers, och systemprompten skickas för sig."
+  },
+  "avoid": {
+    "en": "In a large app that needs streaming, tools and retries. Use the vendor SDK.",
+    "sv": "I en större app som behöver streaming, verktyg och omförsök. Använd leverantörens SDK."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://console.anthropic.com/settings/keys",
+    "kind": "key",
+    "env": "ANTHROPIC_API_KEY"
+  }
+}

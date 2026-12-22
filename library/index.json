@@ -419,5 +419,185 @@
         "Retry.java"
       ]
     }
+  },
+  {
+    "id": "openai",
+    "category": "connectors",
+    "order": 1,
+    "title": {
+      "en": "OpenAI",
+      "sv": "OpenAI"
+    },
+    "problem": {
+      "en": "You want to ask a model from your own code without tying the whole app to one vendor.",
+      "sv": "Du vill fråga en modell från din egen kod utan att binda hela appen till en leverantör."
+    },
+    "avoid": {
+      "en": "In a large app that needs streaming, tools and retries. Use the vendor SDK.",
+      "sv": "I en större app som behöver streaming, verktyg och omförsök. Använd leverantörens SDK."
+    },
+    "generator": true,
+    "setup": {
+      "url": "https://platform.openai.com/api-keys",
+      "kind": "key",
+      "env": "OPENAI_API_KEY"
+    }
+  },
+  {
+    "id": "anthropic",
+    "category": "connectors",
+    "order": 2,
+    "title": {
+      "en": "Anthropic (Claude)",
+      "sv": "Anthropic (Claude)"
+    },
+    "problem": {
+      "en": "Claude has its own API: other headers, and the system prompt is sent separately.",
+      "sv": "Claude har ett eget API: andra headers, och systemprompten skickas för sig."
+    },
+    "avoid": {
+      "en": "In a large app that needs streaming, tools and retries. Use the vendor SDK.",
+      "sv": "I en större app som behöver streaming, verktyg och omförsök. Använd leverantörens SDK."
+    },
+    "generator": true,
+    "setup": {
+      "url": "https://console.anthropic.com/settings/keys",
+      "kind": "key",
+      "env": "ANTHROPIC_API_KEY"
+    }
+  },
+  {
+    "id": "onemin",
+    "category": "connectors",
+    "order": 3,
+    "title": {
+      "en": "1min.AI",
+      "sv": "1min.AI"
+    },
+    "problem": {
+      "en": "You want many models behind one key and one subscription.",
+      "sv": "Du vill ha många modeller bakom en nyckel och ett abonnemang."
+    },
+    "avoid": {
+      "en": "When you need the full OpenAI API. Only chat completions are offered.",
+      "sv": "När du behöver hela OpenAI:s API. Bara chat completions erbjuds."
+    },
+    "generator": true,
+    "setup": {
+      "url": "https://docs.1min.ai/docs/api/create-api-key",
+      "kind": "key",
+      "env": "ONEMIN_API_KEY"
+    }
+  },
+  {
+    "id": "ollama",
+    "category": "connectors",
+    "order": 4,
+    "title": {
+      "en": "Ollama",
+      "sv": "Ollama"
+    },
+    "problem": {
+      "en": "The data may not leave your machine, or you want to experiment without per-token cost.",
+      "sv": "Datan får inte lämna datorn, eller så vill du experimentera utan kostnad per token."
+    },
+    "avoid": {
+      "en": "On a machine too weak for the model you need.",
+      "sv": "På en dator som är för svag för modellen du behöver."
+    },
+    "generator": true,
+    "setup": {
+      "url": "https://ollama.com/download",
+      "kind": "install"
+    }
+  },
+  {
+    "id": "lmstudio",
+    "category": "connectors",
+    "order": 5,
+    "title": {
+      "en": "LM Studio",
+      "sv": "LM Studio"
+    },
+    "problem": {
+      "en": "You want to try local models with a desktop app and call them from code.",
+      "sv": "Du vill testa lokala modeller med en skrivbordsapp och anropa dem från kod."
+    },
+    "avoid": {
+      "en": "On a headless server without a need for the app. Ollama or llama.cpp are lighter.",
+      "sv": "På en server utan skärm där appen inte behövs. Ollama eller llama.cpp är lättare."
+    },
+    "generator": true,
+    "setup": {
+      "url": "https://lmstudio.ai/",
+      "kind": "install"
+    }
+  },
+  {
+    "id": "llamacpp",
+    "category": "connectors",
+    "order": 6,
+    "title": {
+      "en": "llama.cpp",
+      "sv": "llama.cpp"
+    },
+    "problem": {
+      "en": "You want to run a GGUF model with full control and no extra layers.",
+      "sv": "Du vill köra en GGUF-modell med full kontroll och utan extra lager."
+    },
+    "avoid": {
+      "en": "When you just want models downloaded and switched for you. Use Ollama.",
+      "sv": "När du bara vill få modeller nedladdade och bytta åt dig. Använd Ollama."
+    },
+    "generator": true,
+    "setup": {
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "kind": "install"
+    }
+  },
+  {
+    "id": "docker-model-runner",
+    "category": "connectors",
+    "order": 7,
+    "title": {
+      "en": "Docker Model Runner",
+      "sv": "Docker Model Runner"
+    },
+    "problem": {
+      "en": "Your project already runs in Docker and the model should be part of the same setup.",
+      "sv": "Projektet körs redan i Docker och modellen ska ingå i samma uppsättning."
+    },
+    "avoid": {
+      "en": "Without Docker. TCP access also has to be switched on first.",
+      "sv": "Utan Docker. TCP-åtkomsten måste dessutom slås på först."
+    },
+    "generator": true,
+    "setup": {
+      "url": "https://docs.docker.com/ai/model-runner/",
+      "kind": "install"
+    }
+  },
+  {
+    "id": "wolfram-alpha",
+    "category": "connectors",
+    "order": 8,
+    "title": {
+      "en": "Wolfram|Alpha",
+      "sv": "Wolfram|Alpha"
+    },
+    "problem": {
+      "en": "Language models guess at arithmetic and facts. This computes them. It is not a chat model.",
+      "sv": "Språkmodeller gissar på räkning och fakta. Det här räknar ut dem. Det är ingen chattmodell."
+    },
+    "avoid": {
+      "en": "For maths your own code can do.",
+      "sv": "För matte som din egen kod klarar."
+    },
+    "generator": true,
+    "setup": {
+      "url": "https://developer.wolframalpha.com/",
+      "kind": "key",
+      "env": "WOLFRAM_APP_ID"
+    }
   }
 ]

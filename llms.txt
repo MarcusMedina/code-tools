@@ -6,3 +6,4 @@
 - [Design patterns](https://marcusmedina.github.io/code-tools/patterns/): Classic patterns, each starting with the problem it solves.
 - [Structures](https://marcusmedina.github.io/code-tools/structures/): Building blocks for a domain model and its data access.
 - [Algorithms](https://marcusmedina.github.io/code-tools/algorithms/): Common algorithms, with when not to write them yourself.
+- [Connectors](https://marcusmedina.github.io/code-tools/connectors/): Chat clients for cloud and local models.

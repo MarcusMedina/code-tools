@@ -21,5 +21,8 @@ jobs:
         run: |
           curl -sSfLo lombok.jar https://repo1.maven.org/maven2/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar
           curl -sSfLo bson.jar https://repo1.maven.org/maven2/org/mongodb/bson/5.2.1/bson-5.2.1.jar
+          for part in core databind annotations; do
+            curl -sSfLo jackson-$part.jar https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-$part/2.18.2/jackson-$part-2.18.2.jar
+          done
       - run: npm test
-      - run: LOMBOK="$PWD/lombok.jar" BSON="$PWD/bson.jar" npm run verify
+      - run: LOMBOK="$PWD/lombok.jar" BSON="$PWD/bson.jar" JACKSON="$PWD/jackson-core.jar:$PWD/jackson-databind.jar:$PWD/jackson-annotations.jar" npm run verify

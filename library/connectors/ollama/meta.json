@@ -1,0 +1,22 @@
+{
+  "id": "ollama",
+  "category": "connectors",
+  "order": 4,
+  "title": {
+    "en": "Ollama",
+    "sv": "Ollama"
+  },
+  "problem": {
+    "en": "The data may not leave your machine, or you want to experiment without per-token cost.",
+    "sv": "Datan får inte lämna datorn, eller så vill du experimentera utan kostnad per token."
+  },
+  "avoid": {
+    "en": "On a machine too weak for the model you need.",
+    "sv": "På en dator som är för svag för modellen du behöver."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://ollama.com/download",
+    "kind": "install"
+  }
+}

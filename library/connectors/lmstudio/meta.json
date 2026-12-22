@@ -1,0 +1,22 @@
+{
+  "id": "lmstudio",
+  "category": "connectors",
+  "order": 5,
+  "title": {
+    "en": "LM Studio",
+    "sv": "LM Studio"
+  },
+  "problem": {
+    "en": "You want to try local models with a desktop app and call them from code.",
+    "sv": "Du vill testa lokala modeller med en skrivbordsapp och anropa dem från kod."
+  },
+  "avoid": {
+    "en": "On a headless server without a need for the app. Ollama or llama.cpp are lighter.",
+    "sv": "På en server utan skärm där appen inte behövs. Ollama eller llama.cpp är lättare."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://lmstudio.ai/",
+    "kind": "install"
+  }
+}

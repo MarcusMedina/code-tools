@@ -1,0 +1,23 @@
+{
+  "id": "wolfram-alpha",
+  "category": "connectors",
+  "order": 8,
+  "title": {
+    "en": "Wolfram|Alpha",
+    "sv": "Wolfram|Alpha"
+  },
+  "problem": {
+    "en": "Language models guess at arithmetic and facts. This computes them. It is not a chat model.",
+    "sv": "Språkmodeller gissar på räkning och fakta. Det här räknar ut dem. Det är ingen chattmodell."
+  },
+  "avoid": {
+    "en": "For maths your own code can do.",
+    "sv": "För matte som din egen kod klarar."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://developer.wolframalpha.com/",
+    "kind": "key",
+    "env": "WOLFRAM_APP_ID"
+  }
+}

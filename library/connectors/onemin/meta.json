@@ -1,0 +1,23 @@
+{
+  "id": "onemin",
+  "category": "connectors",
+  "order": 3,
+  "title": {
+    "en": "1min.AI",
+    "sv": "1min.AI"
+  },
+  "problem": {
+    "en": "You want many models behind one key and one subscription.",
+    "sv": "Du vill ha många modeller bakom en nyckel och ett abonnemang."
+  },
+  "avoid": {
+    "en": "When you need the full OpenAI API. Only chat completions are offered.",
+    "sv": "När du behöver hela OpenAI:s API. Bara chat completions erbjuds."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://docs.1min.ai/docs/api/create-api-key",
+    "kind": "key",
+    "env": "ONEMIN_API_KEY"
+  }
+}

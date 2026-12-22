@@ -22,3 +22,10 @@ test('bad input is reported', () => {
   assert.throws(() => run('chain-of-responsibility', 'csharp', { methods: 'void A()\nvoid B()' }), { message: 'one' });
   assert.throws(() => run('linked-list', 'csharp', { element: 'int[]{' }), { message: 'type' });
 });
+
+test('connectors never contain a key, and reject odd model names', () => {
+  const code = run('openai', 'csharp').map(f => f.code).join('');
+  assert.match(code, /GetEnvironmentVariable\("OPENAI_API_KEY"\)/);
+  assert.match(run('ollama', 'java').at(-1).code, /"http:\/\/localhost:11434\/v1", null, "llama3\.2"/);
+  assert.throws(() => run('openai', 'csharp', { model: 'x"); //' }), { message: 'name' });
+});

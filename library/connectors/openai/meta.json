@@ -1,0 +1,23 @@
+{
+  "id": "openai",
+  "category": "connectors",
+  "order": 1,
+  "title": {
+    "en": "OpenAI",
+    "sv": "OpenAI"
+  },
+  "problem": {
+    "en": "You want to ask a model from your own code without tying the whole app to one vendor.",
+    "sv": "Du vill fråga en modell från din egen kod utan att binda hela appen till en leverantör."
+  },
+  "avoid": {
+    "en": "In a large app that needs streaming, tools and retries. Use the vendor SDK.",
+    "sv": "I en större app som behöver streaming, verktyg och omförsök. Använd leverantörens SDK."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://platform.openai.com/api-keys",
+    "kind": "key",
+    "env": "OPENAI_API_KEY"
+  }
+}

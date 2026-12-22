@@ -7,11 +7,12 @@ const category = document.body.dataset.category;
 const pages = {
   structures: { en: ['Structures', 'Building blocks for a domain model and its data access.'], sv: ['Strukturer', 'Byggstenar för domänmodellen och dataåtkomsten.'] },
   patterns: { en: ['Design patterns', 'Classic patterns, each starting with the problem it solves.'], sv: ['Designmönster', 'Klassiska mönster, vart och ett börjar med problemet det löser.'] },
+  connectors: { en: ['Connectors', 'Chat clients for cloud and local models. Keys stay in environment variables.'], sv: ['Connectors', 'Chattklienter för modeller i molnet och lokalt. Nycklar ligger i miljövariabler.'] },
   algorithms: { en: ['Algorithms', 'Common algorithms, with when not to write them yourself.'], sv: ['Algoritmer', 'Vanliga algoritmer, och när du inte ska skriva dem själv.'] }
 };
 const common = {
-  en: { home: 'Code tools', template: 'Template', language: 'Language', problem: 'The problem', avoid: 'When not to use it', rename: 'Rename', badname: 'Use PascalCase letters and digits.', download: 'Download', failed_load: 'Could not load the template.', name: 'Interface or class name', options: 'Alternatives, comma or line separated', methods: 'Methods: type name(type arg, …)', key: 'Switch on', none: 'No switch', element: 'Element type (empty = generic T)', input: 'Type that flows through', doubly: 'Doubly linked', err_name: 'Not a valid name:', err_type: 'Not a valid type:', err_line: 'Cannot read the line:', err_duplicate: 'Name is used twice:', err_empty: 'Fill in at least one.', err_one: 'A chain takes exactly one method.', note: 'C# assumes .NET 8 or later with ImplicitUsings. Java assumes 17 or later; some templates use Lombok.' },
-  sv: { home: 'Code tools', template: 'Mall', language: 'Språk', problem: 'Problemet', avoid: 'När du inte ska använda det', rename: 'Byt namn på', badname: 'Använd PascalCase med bokstäver och siffror.', download: 'Ladda ner', failed_load: 'Mallen kunde inte laddas.', name: 'Interface- eller klassnamn', options: 'Alternativ, med komma eller radbryt', methods: 'Metoder: typ namn(typ arg, …)', key: 'Switcha på', none: 'Ingen switch', element: 'Elementtyp (tomt = generiskt T)', input: 'Typ som går genom stegen', doubly: 'Dubbellänkad', err_name: 'Ogiltigt namn:', err_type: 'Ogiltig typ:', err_line: 'Kan inte tolka raden:', err_duplicate: 'Namnet används två gånger:', err_empty: 'Fyll i minst en.', err_one: 'En kedja tar exakt en metod.', note: 'C# förutsätter .NET 8 eller senare med ImplicitUsings. Java förutsätter 17 eller senare; vissa mallar använder Lombok.' }
+  en: { home: 'Code tools', template: 'Template', language: 'Language', problem: 'The problem', avoid: 'When not to use it', rename: 'Rename', badname: 'Use PascalCase letters and digits.', download: 'Download', failed_load: 'Could not load the template.', name: 'Interface or class name', options: 'Alternatives, comma or line separated', methods: 'Methods: type name(type arg, …)', key: 'Switch on', none: 'No switch', element: 'Element type (empty = generic T)', input: 'Type that flows through', doubly: 'Doubly linked', model: 'Model', key_link: 'Get an API key →', install_link: 'Get the program →', env: 'Then set the environment variable', referral: '(referral link: the author gets something if you sign up)', err_name: 'Not a valid name:', err_type: 'Not a valid type:', err_line: 'Cannot read the line:', err_duplicate: 'Name is used twice:', err_empty: 'Fill in at least one.', err_one: 'A chain takes exactly one method.', note: 'C# assumes .NET 8 or later with ImplicitUsings. Java assumes 17 or later; some templates use Lombok.' },
+  sv: { home: 'Code tools', template: 'Mall', language: 'Språk', problem: 'Problemet', avoid: 'När du inte ska använda det', rename: 'Byt namn på', badname: 'Använd PascalCase med bokstäver och siffror.', download: 'Ladda ner', failed_load: 'Mallen kunde inte laddas.', name: 'Interface- eller klassnamn', options: 'Alternativ, med komma eller radbryt', methods: 'Metoder: typ namn(typ arg, …)', key: 'Switcha på', none: 'Ingen switch', element: 'Elementtyp (tomt = generiskt T)', input: 'Typ som går genom stegen', doubly: 'Dubbellänkad', model: 'Modell', key_link: 'Skaffa en API-nyckel →', install_link: 'Hämta programmet →', env: 'Sätt sedan miljövariabeln', referral: '(referrallänk: upphovsmannen får något om du registrerar dig)', err_name: 'Ogiltigt namn:', err_type: 'Ogiltig typ:', err_line: 'Kan inte tolka raden:', err_duplicate: 'Namnet används två gånger:', err_empty: 'Fyll i minst en.', err_one: 'En kedja tar exakt en metod.', note: 'C# förutsätter .NET 8 eller senare med ImplicitUsings. Java förutsätter 17 eller senare; vissa mallar använder Lombok.' }
 };
 const strings = Object.fromEntries(['en', 'sv'].map(l => [l, { ...common[l], title: pages[category][l][0], lead: pages[category][l][1] }]));
 
@@ -37,7 +38,25 @@ function render() {
     label.append(input);
     return label;
   })));
+  renderSetup(entry.setup);
   renderFiles();
+}
+
+function renderSetup(setup) {
+  $('setup').hidden = !setup;
+  if (!setup) return;
+  const link = document.createElement('a');
+  link.href = setup.url;
+  link.rel = setup.referral ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
+  link.textContent = t(`${setup.kind}_link`);
+  const parts = [link];
+  if (setup.referral) parts.push(` ${t('referral')}`);
+  if (setup.env) {
+    const code = document.createElement('code');
+    code.textContent = setup.env;
+    parts.push(document.createElement('br'), `${t('env')} `, code);
+  }
+  $('setup').replaceChildren(...parts);
 }
 
 function field([id, kind]) {

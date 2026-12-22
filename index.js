@@ -12,7 +12,9 @@ initPage({
     "structures": "Structures",
     "structures-d": "Building blocks for a domain model and its data access.",
     "algorithms": "Algorithms",
-    "algorithms-d": "Common algorithms, with when not to write them yourself."
+    "algorithms-d": "Common algorithms, with when not to write them yourself.",
+    "connectors": "Connectors",
+    "connectors-d": "Chat clients for cloud and local models."
   },
   "sv": {
     "home": "Code tools",
@@ -25,7 +27,9 @@ initPage({
     "structures": "Strukturer",
     "structures-d": "Byggstenar för domänmodellen och dataåtkomsten.",
     "algorithms": "Algoritmer",
-    "algorithms-d": "Vanliga algoritmer, och när du inte ska skriva dem själv."
+    "algorithms-d": "Vanliga algoritmer, och när du inte ska skriva dem själv.",
+    "connectors": "Connectors",
+    "connectors-d": "Chattklienter för modeller i molnet och lokalt."
   }
 });
 

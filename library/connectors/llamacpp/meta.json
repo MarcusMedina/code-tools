@@ -1,0 +1,22 @@
+{
+  "id": "llamacpp",
+  "category": "connectors",
+  "order": 6,
+  "title": {
+    "en": "llama.cpp",
+    "sv": "llama.cpp"
+  },
+  "problem": {
+    "en": "You want to run a GGUF model with full control and no extra layers.",
+    "sv": "Du vill köra en GGUF-modell med full kontroll och utan extra lager."
+  },
+  "avoid": {
+    "en": "When you just want models downloaded and switched for you. Use Ollama.",
+    "sv": "När du bara vill få modeller nedladdade och bytta åt dig. Använd Ollama."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "kind": "install"
+  }
+}

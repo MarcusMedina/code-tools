@@ -1,6 +1,6 @@
 // Compiles and runs every library template, both as written and renamed, then compiles generator output.
-// Needs .NET 8+, JDK 17+, LOMBOK=<jar> and BSON=<jar>. STUBS=1 replaces the MongoDB types for offline use.
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
+// Needs .NET 8+, JDK 17+, LOMBOK=<jar>, BSON=<jar> and JACKSON=<jars, colon separated>. STUBS=1 replaces the MongoDB types for offline use.
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,8 +12,8 @@ import { builders, defaults } from '../shared/builders.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const work = mkdtempSync(join(tmpdir(), 'verify-'));
-const { LOMBOK, BSON, STUBS } = process.env;
-if (!LOMBOK || (!BSON && !STUBS)) throw new Error('Set LOMBOK, and BSON or STUBS=1.');
+const { LOMBOK, BSON, JACKSON, STUBS } = process.env;
+if (!LOMBOK || (!BSON && !STUBS) || !JACKSON) throw new Error('Set LOMBOK, JACKSON, and BSON or STUBS=1.');
 
 const run = (command, args, cwd) => {
   try { execFileSync(command, args, { cwd, stdio: 'pipe' }); }
@@ -25,7 +25,7 @@ const project = (dir, packages = '') => {
   write(dir, 'c.csproj', `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NoWarn>CS8321</NoWarn></PropertyGroup>${packages}</Project>`);
   if (STUBS) write(dir, 'nuget.config', '<configuration><packageSources><clear /></packageSources></configuration>');
 };
-const javac = (dir, out) => run('javac', ['-cp', [LOMBOK, BSON].filter(Boolean).join(':'), '-processor', 'lombok.launch.AnnotationProcessorHider$AnnotationProcessor', '-d', out, ...javaFiles(dir)], dir);
+const javac = (dir, out) => run('javac', ['-cp', [LOMBOK, BSON, JACKSON].filter(Boolean).join(':'), '-processor', 'lombok.launch.AnnotationProcessorHider$AnnotationProcessor', '-d', out, ...javaFiles(dir)], dir);
 
 const HELPERS = `static void Check(bool ok) { if (!ok) throw new Exception("check failed"); }
 static void Throws<T>(Action action) where T : Exception { try { action(); } catch (T) { return; } throw new Exception("expected " + typeof(T).Name); }
@@ -69,22 +69,25 @@ const VARIANTS = {
   'linked-list': [{ doubly: true }, { element: 'int' }, { element: 'string', doubly: true }]
 };
 for (const id of Object.keys(builders)) {
-  for (const [i, change] of [{}, ...VARIANTS[id]].entries()) {
+  const test = join(root, `tests/csharp/${id}.cs`);
+  for (const [i, change] of [{}, ...(VARIANTS[id] ?? [])].entries()) {
     const options = { ...defaults(id), ...change };
     const cs = join(work, `cs-${id}-${i}`), java = join(work, `java-${id}-${i}`);
+    const behaviour = i === 0 && existsSync(test);
     project(cs);
     for (const f of builders[id].generate('csharp', options)) write(cs, f.file, f.code);
     for (const f of builders[id].generate('java', options)) write(java, f.file, f.code);
-    if (i === 0) {
-      write(cs, 'Program.cs', HELPERS + readFileSync(join(root, `tests/csharp/${id}.cs`), 'utf8'));
+    if (behaviour) {
+      write(cs, 'Program.cs', HELPERS + readFileSync(test, 'utf8'));
       run('dotnet', ['run'], cs);
       write(java, 'Test.java', readFileSync(join(root, `tests/java/${id}/Test.java`), 'utf8'));
     } else {
-      write(cs, 'Program.cs', 'Console.WriteLine("ok");\n');
+      // Without a test the generated example program is compiled as it is.
+      if (!existsSync(join(cs, 'Program.cs'))) write(cs, 'Program.cs', 'Console.WriteLine("ok");\n');
       run('dotnet', ['build'], cs);
     }
     javac(java, join(java, 'out'));
-    if (i === 0) run('java', ['-cp', join(java, 'out'), 'Test'], java);
+    if (behaviour) run('java', ['-cp', [join(java, 'out'), JACKSON].join(':'), 'Test'], java);
   }
   console.log('ok', id);
 }
