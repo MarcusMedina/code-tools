@@ -1,0 +1,18 @@
+{
+  "id": "layered",
+  "category": "architecture",
+  "order": 1,
+  "title": {
+    "en": "Layered",
+    "sv": "Lagerarkitektur"
+  },
+  "problem": {
+    "en": "UI code talks straight to the database, and nothing can be changed or tested alone.",
+    "sv": "UI-koden pratar direkt med databasen, och inget går att ändra eller testa för sig."
+  },
+  "avoid": {
+    "en": "When the business rules matter most: they end up depending on the data layer.",
+    "sv": "När affärsreglerna är viktigast: de blir beroende av datalagret."
+  },
+  "generator": true
+}

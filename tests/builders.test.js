@@ -29,3 +29,16 @@ test('connectors never contain a key, and reject odd model names', () => {
   assert.match(run('ollama', 'java').at(-1).code, /"http:\/\/localhost:11434\/v1", null, "llama3\.2"/);
   assert.throws(() => run('openai', 'csharp', { model: 'x"); //' }), { message: 'name' });
 });
+
+test('API clients keep tokens out of the code and address the right host', () => {
+  assert.match(run('tmdb', 'csharp').at(-1).code, /GetEnvironmentVariable\("TMDB_ACCESS_TOKEN"\)/);
+  assert.match(run('cat-facts', 'java').at(-1).code, /"https:\/\/catfact\.ninja"/);
+});
+
+test('architecture files are relative paths named after the solution', () => {
+  for (const id of ['layered', 'clean-architecture', 'vertical-slice', 'modular-monolith', 'microservices']) {
+    for (const language of ['csharp', 'java']) {
+      for (const { file } of run(id, language, { name: 'Library' })) assert.match(file, /^(STRUCTURE\.txt|(src\/Library|library\/)[\w./]*)$/);
+    }
+  }
+});

@@ -1,0 +1,27 @@
+{
+  "id": "tmdb",
+  "category": "apis",
+  "order": 6,
+  "title": {
+    "en": "Movies (TMDB)",
+    "sv": "Filmer (TMDB)"
+  },
+  "problem": {
+    "en": "You need film titles, dates and posters for an app.",
+    "sv": "Du behöver filmtitlar, datum och affischer till en app."
+  },
+  "avoid": {
+    "en": "In a commercial product without an agreement with TMDB.",
+    "sv": "I en kommersiell produkt utan avtal med TMDB."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://developer.themoviedb.org/docs/authentication-application",
+    "kind": "key",
+    "env": "TMDB_ACCESS_TOKEN"
+  },
+  "terms": {
+    "en": "Free for non-commercial use, and you must credit TMDB.",
+    "sv": "Gratis för icke-kommersiellt bruk, och du måste ange TMDB som källa."
+  }
+}

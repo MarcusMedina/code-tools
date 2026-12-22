@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Architecture | code-tools</title>
+<meta name="description" content="One use case in five architectures.">
+<link rel="canonical" href="https://marcusmedina.github.io/code-tools/architecture/">
+<meta property="og:title" content="Architecture">
+<meta property="og:description" content="One use case in five architectures.">
+<meta property="og:url" content="https://marcusmedina.github.io/code-tools/architecture/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b5c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/style.css">
+<script type="module" src="../shared/library.js"></script>
+</head>
+<body data-site="code-tools" data-category="architecture">
+<div class="wrap">
+<header><a href="../" data-i18n="home">All tools</a>
+<span><button id="theme" type="button" data-i18n="theme">Theme</button> <button id="lang" type="button" data-i18n="lang">Svenska</button></span></header>
+<main>
+<h1 data-i18n="title">Architecture</h1>
+<p class="lead" data-i18n="lead">One use case in five architectures.</p>
+<div class="card"><label for="template" data-i18n="template"></label><select id="template"></select>
+<label for="language" data-i18n="language"></label><select id="language"><option value="csharp">C#</option><option value="java">Java</option></select></div>
+<div class="card"><h2 data-i18n="problem"></h2><p id="problem"></p><h2 data-i18n="avoid"></h2><p id="avoid"></p></div>
+<p class="card" id="setup" hidden></p>
+<div id="renames"></div><p class="error" id="error" role="alert"></p><div id="output"></div><p class="note" data-i18n="note"></p>
+</main>
+<footer><a href="https://github.com/MarcusMedina/code-tools" data-i18n="source">Source code (MIT)</a></footer>
+</div>
+</body>
+</html>

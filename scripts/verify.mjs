@@ -3,12 +3,14 @@
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rename } from '../library/rename.js';
 import { generate } from '../objects/logic.js';
 import { templates } from '../objects/templates.js';
 import { builders, defaults } from '../shared/builders.js';
+import { architecture } from '../shared/builders/architecture.js';
+import { verifyArchitecture } from './verify-architecture.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const work = mkdtempSync(join(tmpdir(), 'verify-'));
@@ -19,7 +21,7 @@ const run = (command, args, cwd) => {
   try { execFileSync(command, args, { cwd, stdio: 'pipe' }); }
   catch (e) { throw new Error(`${command} failed in ${cwd}\n${e.stdout}\n${e.stderr}`); }
 };
-const write = (dir, name, text) => { mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, name), text); };
+const write = (dir, name, text) => { const path = join(dir, name); mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); };
 const javaFiles = dir => readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.java')).map(f => join(dir, f));
 const project = (dir, packages = '') => {
   write(dir, 'c.csproj', `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><NoWarn>CS8321</NoWarn></PropertyGroup>${packages}</Project>`);
@@ -68,7 +70,9 @@ const VARIANTS = {
   queue: [{ element: 'int' }, { element: 'string', name: 'Queue' }],
   'linked-list': [{ doubly: true }, { element: 'int' }, { element: 'string', doubly: true }]
 };
-for (const id of Object.keys(builders)) {
+await verifyArchitecture({ work, run, write, javac });
+
+for (const id of Object.keys(builders).filter(id => !architecture[id])) {
   const test = join(root, `tests/csharp/${id}.cs`);
   for (const [i, change] of [{}, ...(VARIANTS[id] ?? [])].entries()) {
     const options = { ...defaults(id), ...change };

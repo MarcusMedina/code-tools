@@ -1,0 +1,18 @@
+{
+  "id": "microservices",
+  "category": "architecture",
+  "order": 5,
+  "title": {
+    "en": "Microservices",
+    "sv": "Microservices"
+  },
+  "problem": {
+    "en": "Several teams must release on their own schedule, or one part must scale far more than the rest.",
+    "sv": "Flera team måste kunna släppa i egen takt, eller en del måste skala mycket mer än resten."
+  },
+  "avoid": {
+    "en": "With one team. You pay for networks, deployment and lost transactions and get little back.",
+    "sv": "Med ett team. Du betalar med nätverk, driftsättning och förlorade transaktioner och får lite tillbaka."
+  },
+  "generator": true
+}

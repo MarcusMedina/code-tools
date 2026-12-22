@@ -1,0 +1,18 @@
+{
+  "id": "clean-architecture",
+  "category": "architecture",
+  "order": 2,
+  "title": {
+    "en": "Clean architecture",
+    "sv": "Clean architecture"
+  },
+  "problem": {
+    "en": "Replacing the database or the framework means rewriting the business rules.",
+    "sv": "Att byta databas eller ramverk betyder att affärsreglerna skrivs om."
+  },
+  "avoid": {
+    "en": "For a small CRUD app. Four projects to save one row is only ceremony.",
+    "sv": "För en liten CRUD-app. Fyra projekt för att spara en rad är bara ceremoni."
+  },
+  "generator": true
+}

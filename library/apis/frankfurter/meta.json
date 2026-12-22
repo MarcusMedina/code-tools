@@ -1,0 +1,26 @@
+{
+  "id": "frankfurter",
+  "category": "apis",
+  "order": 4,
+  "title": {
+    "en": "Exchange rates (Frankfurter)",
+    "sv": "Växelkurser (Frankfurter)"
+  },
+  "problem": {
+    "en": "Prices have to be shown in another currency.",
+    "sv": "Priser ska visas i en annan valuta."
+  },
+  "avoid": {
+    "en": "When you need a guaranteed service level. The public API has none.",
+    "sv": "När du behöver en garanterad tillgänglighet. Det publika API:et har ingen."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://frankfurter.dev/",
+    "kind": "docs"
+  },
+  "terms": {
+    "en": "No key. Requests are rate limited.",
+    "sv": "Ingen nyckel. Anropen begränsas vid överbelastning."
+  }
+}

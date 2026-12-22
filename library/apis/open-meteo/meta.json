@@ -1,0 +1,26 @@
+{
+  "id": "open-meteo",
+  "category": "apis",
+  "order": 3,
+  "title": {
+    "en": "Weather (Open-Meteo)",
+    "sv": "Väder (Open-Meteo)"
+  },
+  "problem": {
+    "en": "Your app needs the current weather for a position.",
+    "sv": "Din app behöver vädret just nu för en plats."
+  },
+  "avoid": {
+    "en": "In a commercial product on the free tier. It is not allowed.",
+    "sv": "I en kommersiell produkt på gratisnivån. Det är inte tillåtet."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://open-meteo.com/en/docs",
+    "kind": "docs"
+  },
+  "terms": {
+    "en": "No key. Non-commercial use only, fewer than 10,000 calls a day, and credit Open-Meteo (CC BY 4.0).",
+    "sv": "Ingen nyckel. Endast icke-kommersiellt, under 10 000 anrop per dygn, och ange Open-Meteo som källa (CC BY 4.0)."
+  }
+}

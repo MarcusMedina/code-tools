@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const library = fileURLToPath(new URL('../library/', import.meta.url));
-const CATEGORIES = ['structures', 'patterns', 'algorithms', 'connectors'];
+const CATEGORIES = ['structures', 'patterns', 'algorithms', 'connectors', 'apis', 'architecture'];
 
 export function buildIndex() {
   const entries = CATEGORIES.flatMap(category => readdirSync(library + category).sort()

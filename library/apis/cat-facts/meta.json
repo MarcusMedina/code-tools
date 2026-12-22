@@ -1,0 +1,26 @@
+{
+  "id": "cat-facts",
+  "category": "apis",
+  "order": 1,
+  "title": {
+    "en": "Cat facts",
+    "sv": "Kattfakta"
+  },
+  "problem": {
+    "en": "You want to practise calling an API without signing up for anything.",
+    "sv": "Du vill öva på att anropa ett API utan att registrera dig."
+  },
+  "avoid": {
+    "en": "For anything that has to be true or always available.",
+    "sv": "För något som måste stämma eller alltid vara uppe."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://catfact.ninja/",
+    "kind": "docs"
+  },
+  "terms": {
+    "en": "No key needed.",
+    "sv": "Ingen nyckel behövs."
+  }
+}

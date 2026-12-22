@@ -1,0 +1,18 @@
+{
+  "id": "modular-monolith",
+  "category": "architecture",
+  "order": 4,
+  "title": {
+    "en": "Modular monolith",
+    "sv": "Modulär monolit"
+  },
+  "problem": {
+    "en": "Everything can call everything, so no part can change without breaking another.",
+    "sv": "Allt kan anropa allt, så ingen del kan ändras utan att en annan går sönder."
+  },
+  "avoid": {
+    "en": "When the system is small enough to hold in your head.",
+    "sv": "När systemet är så litet att du har allt i huvudet."
+  },
+  "generator": true
+}

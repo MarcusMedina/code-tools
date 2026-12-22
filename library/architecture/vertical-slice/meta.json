@@ -1,0 +1,18 @@
+{
+  "id": "vertical-slice",
+  "category": "architecture",
+  "order": 3,
+  "title": {
+    "en": "Vertical slice",
+    "sv": "Vertical slice"
+  },
+  "problem": {
+    "en": "One new feature touches five layers and collides with everyone else’s changes.",
+    "sv": "En ny funktion rör fem lager och krockar med allas ändringar."
+  },
+  "avoid": {
+    "en": "When most features share heavy domain rules. They get copied between slices.",
+    "sv": "När de flesta funktioner delar tunga domänregler. De kopieras mellan skivorna."
+  },
+  "generator": true
+}

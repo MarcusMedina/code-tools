@@ -14,7 +14,11 @@ initPage({
     "algorithms": "Algorithms",
     "algorithms-d": "Common algorithms, with when not to write them yourself.",
     "connectors": "Connectors",
-    "connectors-d": "Chat clients for cloud and local models."
+    "connectors-d": "Chat clients for cloud and local models.",
+    "apis": "APIs",
+    "apis-d": "Typed clients for free public APIs.",
+    "architecture": "Architecture",
+    "architecture-d": "One use case in five architectures."
   },
   "sv": {
     "home": "Code tools",
@@ -29,7 +33,11 @@ initPage({
     "algorithms": "Algoritmer",
     "algorithms-d": "Vanliga algoritmer, och när du inte ska skriva dem själv.",
     "connectors": "Connectors",
-    "connectors-d": "Chattklienter för modeller i molnet och lokalt."
+    "connectors-d": "Chattklienter för modeller i molnet och lokalt.",
+    "apis": "API:er",
+    "apis-d": "Typade klienter för fria publika API:er.",
+    "architecture": "Arkitektur",
+    "architecture-d": "Ett användningsfall i fem arkitekturer."
   }
 });
 

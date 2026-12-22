@@ -1,0 +1,26 @@
+{
+  "id": "dog-images",
+  "category": "apis",
+  "order": 2,
+  "title": {
+    "en": "Dog pictures",
+    "sv": "Hundbilder"
+  },
+  "problem": {
+    "en": "You need real image links to build a gallery or a UI against.",
+    "sv": "Du behöver riktiga bildlänkar att bygga ett galleri eller gränssnitt mot."
+  },
+  "avoid": {
+    "en": "When the pictures must be stable. Each call returns another one.",
+    "sv": "När bilderna måste vara desamma. Varje anrop ger en ny."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://dog.ceo/dog-api/",
+    "kind": "docs"
+  },
+  "terms": {
+    "en": "No key needed.",
+    "sv": "Ingen nyckel behövs."
+  }
+}

@@ -21,4 +21,5 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.3rem .5
 .tools{list-style:none;padding:0}.tools a{font-weight:600}
 pre.code{white-space:pre;overflow-x:auto;background:#161b22;color:#e6edf3;border-radius:8px;padding:.8rem;font-size:.85rem;tab-size:4}
 .tok-keyword{color:#ff7b72}.tok-type{color:#ffa657}.tok-method{color:#d2a8ff}.tok-string{color:#a5d6ff}.tok-number{color:#79c0ff}.tok-comment{color:#8b949e}.tok-annotation{color:#7ee787}
+.card h2{overflow-wrap:anywhere}
 .label{display:block}#renames input{display:block;width:100%;margin:.2rem 0 .6rem}

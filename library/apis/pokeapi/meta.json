@@ -1,0 +1,26 @@
+{
+  "id": "pokeapi",
+  "category": "apis",
+  "order": 5,
+  "title": {
+    "en": "PokéAPI",
+    "sv": "PokéAPI"
+  },
+  "problem": {
+    "en": "You want rich, linked data to practise modelling and caching.",
+    "sv": "Du vill ha rik, länkad data att öva modellering och cachning mot."
+  },
+  "avoid": {
+    "en": "Without a cache. The service asks for one and may block you.",
+    "sv": "Utan cache. Tjänsten kräver det och kan spärra dig."
+  },
+  "generator": true,
+  "setup": {
+    "url": "https://pokeapi.co/docs/v2",
+    "kind": "docs"
+  },
+  "terms": {
+    "en": "No key. Cache what you fetch.",
+    "sv": "Ingen nyckel. Cacha det du hämtar."
+  }
+}
