@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generate, javaType } from '../generator/logic.js';
-import { templates } from '../generator/templates.js';
+import { generate, javaType } from '../objects/logic.js';
+import { templates } from '../objects/templates.js';
 import { tokenize } from '../shared/highlight.js';
 
 const base = { className: 'Person', namespace: 'demo', properties: 'string Name\nint Age', methods: 'void Save()\nint Score(int bonus)', compareBy: 'name', constructor: true, builder: true };

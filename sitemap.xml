@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://marcusmedina.github.io/code-tools/</loc></url>
-  <url><loc>https://marcusmedina.github.io/code-tools/generator/</loc></url>
+  <url><loc>https://marcusmedina.github.io/code-tools/objects/</loc></url>
+  <url><loc>https://marcusmedina.github.io/code-tools/patterns/</loc></url>
+  <url><loc>https://marcusmedina.github.io/code-tools/structures/</loc></url>
+  <url><loc>https://marcusmedina.github.io/code-tools/algorithms/</loc></url>
 </urlset>

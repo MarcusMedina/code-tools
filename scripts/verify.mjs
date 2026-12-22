@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rename } from '../library/rename.js';
-import { generate } from '../generator/logic.js';
-import { templates } from '../generator/templates.js';
+import { generate } from '../objects/logic.js';
+import { templates } from '../objects/templates.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const work = mkdtempSync(join(tmpdir(), 'verify-'));

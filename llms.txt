@@ -1,6 +1,8 @@
 # Code tools
 
-> C# and Java templates and a class generator, in English and Swedish.
+> C# and Java code, one page per kind, in English and Swedish.
 
-- [Code templates](https://marcusmedina.github.io/code-tools/): structures, design patterns and algorithms, each starting with the problem.
-- [Class generator](https://marcusmedina.github.io/code-tools/generator/): classes with constructor, comparison, builder and MongoDB id.
+- [Objects](https://marcusmedina.github.io/code-tools/objects/): C# and Java classes from ready-made objects or your own.
+- [Design patterns](https://marcusmedina.github.io/code-tools/patterns/): Classic patterns, each starting with the problem it solves.
+- [Structures](https://marcusmedina.github.io/code-tools/structures/): Building blocks for a domain model and its data access.
+- [Algorithms](https://marcusmedina.github.io/code-tools/algorithms/): Common algorithms, with when not to write them yourself.
