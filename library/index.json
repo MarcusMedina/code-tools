@@ -484,9 +484,11 @@
     },
     "generator": true,
     "setup": {
-      "url": "https://docs.1min.ai/docs/api/create-api-key",
+      "url": "https://1min.ai?source=copy&referrer_id=9b12faba-f8a3-49ea-bd25-d8343f1fd965",
       "kind": "key",
-      "env": "ONEMIN_API_KEY"
+      "env": "ONEMIN_API_KEY",
+      "referral": true,
+      "guide": "https://docs.1min.ai/docs/api/create-api-key"
     }
   },
   {
